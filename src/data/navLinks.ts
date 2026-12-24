@@ -2,7 +2,6 @@ import { features } from "@/config/features";
 
 const allLinks = [
   { href: "/", label: "Home", enabled: true },
-  { href: "/savethedate", label: "Save the Date", enabled: true },
   { href: "/rsvp", label: "RSVP", enabled: features.rsvp },
   { href: "/schedule", label: "Schedule", enabled: features.schedule },
   { href: "/lodging", label: "Lodging/Travel", enabled: true },

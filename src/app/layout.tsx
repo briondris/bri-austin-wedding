@@ -1,35 +1,26 @@
 import type { Metadata } from "next";
-import {
-  Cormorant_Garamond,
-  Jost,
-  Caveat,
-  Shadows_Into_Light,
-} from "next/font/google";
+import { Damion, Figtree, Dawning_of_a_New_Day } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 
-const serif = Cormorant_Garamond({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const sans = Jost({
+// Closest free match to Circular, used on the paper invites
+const sans = Figtree({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
 });
 
-const script = Caveat({
+// Closest readable match to Ball-Pen, used on the paper invites
+const script = Damion({
   variable: "--font-script",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "400",
 });
 
-const scriptLight = Shadows_Into_Light({
-  variable: "--font-script-light",
+// Casual pen handwriting, only for the names on the home page photo
+const signature = Dawning_of_a_New_Day({
+  variable: "--font-signature",
   subsets: ["latin"],
-  weight: ["400"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -45,7 +36,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${serif.variable} ${sans.variable} ${script.variable} ${scriptLight.variable} h-full antialiased`}
+      className={`${sans.variable} ${script.variable} ${signature.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans bg-cream text-stone-800">
         <Nav />

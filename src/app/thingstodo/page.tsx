@@ -38,7 +38,7 @@ export default function ThingsToDo() {
     <main className="min-h-screen bg-cream">
       {/* Header */}
       <div className="mx-auto max-w-2xl px-6 pt-10 pb-6 text-center md:pt-24 md:pb-10">
-        <p className="mb-2 font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-bloodOrange md:mb-4 md:text-lg md:tracking-[0.3em]">
+        <p className="mb-2 font-sans text-xs font-semibold uppercase tracking-[0.28em] text-bloodOrange md:mb-4 md:text-lg md:tracking-[0.3em]">
           Leelanau Peninsula
         </p>
 
@@ -59,7 +59,7 @@ export default function ThingsToDo() {
             <a
               key={link.id}
               href={`#${link.id}`}
-              className="font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-600 transition-colors hover:text-bloodOrange md:text-sm md:tracking-widest"
+              className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-stone-600 transition-colors hover:text-bloodOrange md:text-sm md:tracking-widest"
             >
               {link.label}
             </a>
@@ -104,7 +104,7 @@ export default function ThingsToDo() {
                   {spot.title}
                 </h3>
 
-                <p className="text-sm leading-relaxed text-cream/90 md:text-xl">
+                <p className="text-sm leading-relaxed text-cream md:text-xl">
                   {spot.description}
                 </p>
 
@@ -314,7 +314,7 @@ export default function ThingsToDo() {
 
             <h2 className="font-display text-4xl md:text-5xl">Glen Arbor</h2>
 
-            <p className="max-w-sm text-center text-sm leading-relaxed text-cream/80 md:text-left md:text-lg">
+            <p className="max-w-sm text-center text-sm leading-relaxed text-cream md:text-left md:text-lg">
               Your gateway to Sleeping Bear Dunes — worth planning a full day
               around.
             </p>

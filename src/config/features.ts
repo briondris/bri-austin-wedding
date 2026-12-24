@@ -1,6 +1,6 @@
 export const features = {
-  rsvp: false,
-  registry: false,
-  details: false,
+  rsvp: true,
+  registry: true,
+  details: true,
   schedule: false,
 };

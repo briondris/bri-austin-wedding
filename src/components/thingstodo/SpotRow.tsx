@@ -11,7 +11,7 @@ export default function SpotRow({
     <div>
       <p
         className={`text-lg md:text-xl leading-relaxed ${
-          tone === "light" ? "text-cream/90" : "text-stone-600"
+          tone === "light" ? "text-cream" : "text-stone-600"
         }`}
       >
         <span

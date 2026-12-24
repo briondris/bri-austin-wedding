@@ -8,7 +8,7 @@ export default function DesktopNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="hidden md:flex gap-8 text-lg tracking-widest uppercase">
+    <nav className="hidden md:flex gap-8 text-base font-bold tracking-wider uppercase">
       {navLinks.slice(1).map((link) => {
         const isActive = pathname === link.href;
 
@@ -18,8 +18,8 @@ export default function DesktopNav() {
             href={link.href}
             className={`pb-1 border-b transition-colors ${
               isActive
-                ? "text-cream border-cream"
-                : "text-cream/70 border-transparent hover:text-cream hover:border-cream/50"
+                ? "text-offWhite border-offWhite"
+                : "text-offWhite border-transparent hover:text-offWhite hover:border-offWhite/50"
             }`}
           >
             {link.label}

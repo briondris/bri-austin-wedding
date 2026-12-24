@@ -3,26 +3,40 @@
 @theme {
   --color-bloodOrange: #ab482d;
   --color-terracotta: #d06224;
+  --color-apricot: #f09367;
+  --color-darkMoss: #47622a;
   --color-copperTulip: #ce5a43;
   --color-mossGreen: #889063;
   --color-olive: #8a8635;
   --color-marigold: #e6ae3c;
   --color-cream: #f5ead3;
-  --color-apricot: #f09367;
   --color-ivory: #fffff0;
+  --color-offWhite: #fff6e0;
 }
 
-h1,
-h2,
-h3,
-.font-display {
-  font-family: var(--font-script);
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-script);
+    /* The script font has one weight and is already slanted */
+    font-synthesis: none;
+  }
 }
 
-p,
-a,
-span {
-  font-family: var(--font-script-light);
+@layer components {
+  .font-signature {
+    font-family: var(--font-signature);
+    font-synthesis: none;
+    /* Thickens the thin pen strokes so they read over the photo */
+    -webkit-text-stroke: 0.022em currentColor;
+  }
+
+  .font-display,
+  .font-script {
+    font-family: var(--font-script);
+    font-synthesis: none;
+  }
 }
 
 body {
