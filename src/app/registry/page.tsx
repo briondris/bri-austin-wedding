@@ -1,5 +1,7 @@
 import { features } from "@/config/features";
 import ComingSoon from "@/components/ComingSoon";
+import ZolaGifts from "@/components/registry/ZolaGifts";
+import { registryUrl } from "@/data/registry";
 
 export default function Registry() {
   if (!features.registry) {
@@ -7,44 +9,41 @@ export default function Registry() {
   }
 
   return (
-    <main className="bg-apricot min-h-screen px-6 py-24 flex items-center">
-      <div className="max-w-3xl mx-auto text-center">
-        <p className="font-script text-4xl md:text-5xl text-cream mb-10 -rotate-2">
-          a little honesty
+    <main className="bg-cream px-6 py-12 md:px-16 md:py-20">
+      <div className="mx-auto max-w-2xl text-center">
+        <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-bloodOrange md:text-base">
+          Registry
         </p>
-
-        <h1 className="font-display text-5xl md:text-6xl text-cream mb-12 leading-tight">
-          We Know Weddings Are{" "}
-          <span className="italic text-marigold">Expensive</span>
-          <br />
-          To Attend
+        <h1 className="mb-5 font-display text-5xl leading-tight text-stone-800 md:mb-7 md:text-7xl">
+          Thank You for{" "}
+          <span className="block text-olive">Thinking of Us</span>
         </h1>
+        <p className="mb-8 text-lg leading-relaxed text-stone-600 md:text-xl">
+          We&apos;ve picked out some things we&apos;d love for our home, and
+          we&apos;re also saving for our honeymoon and our first house. Anything
+          you choose is so generous and so appreciated.
+        </p>
+        <a
+          href={registryUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block rounded-sm bg-bloodOrange px-10 py-4 text-base font-bold uppercase tracking-widest text-cream transition-colors hover:bg-darkMoss md:text-lg"
+        >
+          See all gifts &amp; funds
+        </a>
+      </div>
 
-        <div className="max-w-2xl mx-auto space-y-8 text-left">
-          <p className="text-2xl md:text-3xl text-cream leading-relaxed">
-            Just getting to The Foxglove Farm is already a gift to us — travel,
-            time off, a place to stay, all of it. We don&apos;t take that
-            lightly, and your presence is genuinely enough.
-          </p>
-          <p className="text-2xl md:text-3xl text-cream leading-relaxed">
-            If you&apos;re still looking for a way to celebrate with us further,
-            we&apos;re not registering for a toaster. We&apos;re saving toward
-            our first house — so if you&apos;d like to contribute to that dream,
-            it would mean more to us than anything wrapped in paper.
-          </p>
-        </div>
+      <div className="mx-auto mt-10 max-w-6xl rounded-sm border-2 border-olive/30 bg-white p-3 md:mt-14 md:p-6">
+        <ZolaGifts />
+      </div>
 
-        <div className="mt-16 border-t-3 border-cream/30 pt-12">
-          <p className="font-sans font-semibold text-base md:text-lg uppercase tracking-[0.3em] text-cream mb-6">
-            Contribute to the House Fund
-          </p>
-          <a
-            href="#"
-            className="inline-block bg-cream text-apricot px-12 py-5 text-lg md:text-xl font-sans font-semibold uppercase tracking-widest hover:bg-marigold transition-colors rounded-sm shadow-lg"
-          >
-            Give a Gift
-          </a>
-        </div>
+      <div className="mt-12 text-center md:mt-16">
+        <p className="mb-2 font-display text-4xl text-olive md:text-5xl">
+          Thank you!
+        </p>
+        <p className="text-lg text-stone-600">
+          For coming, for thinking of us, and for all your love.
+        </p>
       </div>
     </main>
   );

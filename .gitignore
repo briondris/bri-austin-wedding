@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# guest names are private and this repo is public
+/supabase/guest-list.private.sql

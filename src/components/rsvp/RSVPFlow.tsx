@@ -1,0 +1,126 @@
+"use client";
+
+import { useState } from "react";
+import { searchGuests } from "@/actions/rsvp";
+import { MIN_SEARCH_LENGTH } from "@/lib/guestSearch";
+import type { Party } from "@/types/rsvp";
+import ErrorNotice from "./ErrorNotice";
+import PartyForm from "./PartyForm";
+import RSVPSuccess from "./RSVPSuccess";
+import { partyName } from "./partyName";
+import { buttonClass, inputClass, labelClass } from "./styles";
+
+export default function RSVPFlow() {
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState<"idle" | "searching" | "done" | "error">(
+    "idle"
+  );
+  const [parties, setParties] = useState<Party[]>([]);
+  const [selected, setSelected] = useState<Party | null>(null);
+  const [comingCount, setComingCount] = useState<number | null>(null);
+
+  async function handleSearch(e: React.FormEvent) {
+    e.preventDefault();
+    setStatus("searching");
+    try {
+      const result = await searchGuests(query);
+      if (!result.success) return setStatus("error");
+      setParties(result.parties);
+      setStatus("done");
+    } catch {
+      // The request never reached the server, e.g. no internet connection
+      setStatus("error");
+    }
+  }
+
+  if (comingCount !== null) return <RSVPSuccess comingCount={comingCount} />;
+
+  if (selected) {
+    return (
+      <PartyForm
+        party={selected}
+        onBack={() => setSelected(null)}
+        onSuccess={(count) => {
+          setComingCount(count);
+          window.scrollTo({ top: 0 });
+        }}
+      />
+    );
+  }
+
+  return (
+    <div className="mx-auto flex max-w-md flex-col gap-6">
+      <form onSubmit={handleSearch} className="flex flex-col gap-4">
+        <div>
+          <label htmlFor="guest-search" className={labelClass}>
+            Find your invitation
+          </label>
+          <input
+            id="guest-search"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setStatus("idle");
+            }}
+            placeholder="First and last name"
+            autoComplete="name"
+            maxLength={100}
+            className={inputClass}
+          />
+        </div>
+        <button
+          type="submit"
+          disabled={
+            status === "searching" || query.trim().length < MIN_SEARCH_LENGTH
+          }
+          className={buttonClass}
+        >
+          {status === "searching" ? "Searching..." : "Search"}
+        </button>
+      </form>
+
+      <div aria-live="polite" className="flex flex-col gap-3">
+        {status === "done" && parties.length > 0 && (
+          <>
+            <p className="text-center text-lg text-stone-700">
+              {parties.length === 1
+                ? "Is this you? Tap to RSVP."
+                : "Which one is you? Tap to RSVP."}
+            </p>
+            {parties.map((party) => (
+              <button
+                key={party.id}
+                type="button"
+                onClick={() => setSelected(party)}
+                className="rounded-sm border-2 border-olive/40 bg-white/50 px-5 py-4 text-left font-sans transition-colors hover:border-olive hover:bg-white/80"
+              >
+                <span className="block text-lg font-bold text-stone-800">
+                  {partyName(party)}
+                </span>
+                {party.hasReplied && (
+                  <span className="mt-1 block text-sm text-stone-600">
+                    Already replied. You can still change your answer.
+                  </span>
+                )}
+              </button>
+            ))}
+          </>
+        )}
+
+        {status === "done" && parties.length === 0 && (
+          <ErrorNotice title="We couldn't find that name">
+            Try just your first name, or the name of the person you&apos;re
+            coming with. Still stuck?
+          </ErrorNotice>
+        )}
+
+        {status === "error" && (
+          <ErrorNotice title="The search isn't working right now">
+            Please try again in a minute. If it keeps happening, we&apos;ll take
+            your RSVP directly.
+          </ErrorNotice>
+        )}
+      </div>
+    </div>
+  );
+}

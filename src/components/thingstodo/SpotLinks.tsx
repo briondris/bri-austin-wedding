@@ -26,7 +26,7 @@ export default function SpotLinks({
           href={spot.website}
           target="_blank"
           rel="noopener noreferrer"
-          className={`font-sans text-xs uppercase tracking-wide border rounded-full px-3 py-1 transition-colors ${base}`}
+          className={`font-sans text-xs font-semibold uppercase tracking-wide border rounded-full px-3 py-1 transition-colors ${base}`}
         >
           Website
         </a>
@@ -38,7 +38,7 @@ export default function SpotLinks({
           )}`}
           target="_blank"
           rel="noopener noreferrer"
-          className={`font-sans text-xs uppercase tracking-wide border rounded-full px-3 py-1 transition-colors ${base}`}
+          className={`font-sans text-xs font-semibold uppercase tracking-wide border rounded-full px-3 py-1 transition-colors ${base}`}
         >
           Map
         </a>

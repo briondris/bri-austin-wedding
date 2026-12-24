@@ -15,7 +15,7 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
   if (!open) return null;
 
   return (
-    <nav className="md:hidden flex flex-col items-center gap-6 py-8 border-t border-cream/20 text-lg tracking-widest uppercase">
+    <nav className="md:hidden flex flex-col items-center gap-6 py-8 border-t border-offWhite/20 text-lg font-bold tracking-wider uppercase">
       {navLinks.slice(1).map((link) => {
         const isActive = pathname === link.href;
 
@@ -26,8 +26,8 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
             onClick={onClose}
             className={`pb-1 border-b transition-colors ${
               isActive
-                ? "text-cream border-cream"
-                : "text-cream/70 border-transparent hover:text-cream"
+                ? "text-offWhite border-offWhite"
+                : "text-offWhite border-transparent hover:text-offWhite"
             }`}
           >
             {link.label}

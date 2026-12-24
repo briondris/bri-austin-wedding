@@ -1,0 +1,117 @@
+export interface WeekendEvent {
+  id: string;
+  day: string;
+  name: string;
+  time: string;
+  place: string;
+  expect: string;
+  attire: string;
+  attireNote: string;
+  images: { src: string; alt: string }[];
+}
+
+export const events: WeekendEvent[] = [
+  {
+    id: "welcome-dinner",
+    day: "Friday, July 30",
+    name: "Welcome Dinner",
+    time: "6 – 9 pm",
+    place: "Starry Night Barn",
+    expect:
+      "Come hungry and ready to hang out. We're kicking off the weekend with a Mexican buffet and a relaxed night together at the beautiful Starry Night Barn.",
+    attire: "Dressy casual",
+    attireNote:
+      "Casual, but still nice. Think flowy sundresses, fun prints, linen, or good jeans with a button-up. Bring that free summer spirit.",
+    images: [],
+  },
+  {
+    id: "wedding",
+    day: "Saturday, July 31",
+    name: "The Wedding",
+    time: "Ceremony at 3:30 pm, celebrating until 10 pm",
+    place: "The Foxglove Farm",
+    expect:
+      "An outdoor ceremony in the meadow, then cocktail hour, a family-style dinner, and lots of dancing.",
+    attire: "Cocktail attire with a retro twist",
+    attireNote:
+      "A step up from Friday. Think colorful midi or long dresses, dressy jumpsuits, or a suit or jacket. We love a '70s touch like velvet, florals, wide collars, or a little sparkle.",
+    images: [
+      {
+        src: "/images/details/wildflower-dresses.jpg",
+        alt: "Friends in yellow, orange, and pink dresses walking through wildflowers",
+      },
+      {
+        src: "/images/details/dance-floor.jpg",
+        alt: "Guests in colorful satin dresses dancing under disco balls",
+      },
+    ],
+  },
+  {
+    id: "after-party",
+    day: "Saturday, July 31",
+    name: "After Party",
+    time: "11 pm – late",
+    place: "Anchor Inn",
+    expect:
+      "The night keeps going at the Anchor Inn, and there will be a shuttle to and from.",
+    attire: "Come as you are",
+    attireNote:
+      "Stay in your wedding outfit or change into something cozy. A sweater and comfy shoes are a good idea.",
+    images: [],
+  },
+  {
+    id: "breakfast",
+    day: "Sunday, August 1",
+    name: "Farewell Breakfast",
+    time: "9:30 am – 12 pm",
+    place: "Anchor Inn",
+    expect:
+      "Stop by for a grab-and-go breakfast and one last hug before you head out.",
+    attire: "Totally casual",
+    attireNote: "Wear whatever you're traveling home in.",
+    images: [],
+  },
+];
+
+// Shown together below the After Party and Farewell Breakfast
+export const anchorInnPhotos = [
+  {
+    src: "/images/details/campfire.jpg",
+    alt: "Marshmallows roasting over a campfire",
+  },
+  {
+    src: "/images/details/anchor-inn-lawn.jpg",
+    alt: "White chairs around a fire pit on a big green lawn",
+  },
+];
+
+export const jumpLinks = [
+  { id: "colors", label: "Our Colors" },
+  ...events.map(({ id, name }) => ({ id, label: name })),
+  { id: "good-to-know", label: "Good to Know" },
+];
+
+export const palette = [
+  { name: "Marigold", className: "bg-marigold" },
+  { name: "Apricot", className: "bg-apricot" },
+  { name: "Terracotta", className: "bg-terracotta" },
+  { name: "Copper Tulip", className: "bg-copperTulip" },
+  { name: "Blood Orange", className: "bg-bloodOrange" },
+  { name: "Moss Green", className: "bg-mossGreen" },
+  { name: "Olive", className: "bg-olive" },
+];
+
+export const goodToKnow = [
+  {
+    title: "Skip the stilettos",
+    text: "The ceremony is on grass and the paths are gravel. Flats, wedges, or block heels will be much happier.",
+  },
+  {
+    title: "Bring a layer",
+    text: "July days are warm, but it can cool off in the woods and by the water once the sun goes down.",
+  },
+  {
+    title: "Pack for outside",
+    text: "Sunglasses, sunscreen, and bug spray will all come in handy.",
+  },
+];
