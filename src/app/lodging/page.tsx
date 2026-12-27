@@ -9,6 +9,8 @@ import {
   WaveIcon,
 } from "@/components/icons";
 
+import JumpMenu from "@/components/JumpMenu";
+import PageHeader from "@/components/PageHeader";
 import SpotLinks from "@/components/lodging/SpotLinks";
 import StayCard from "@/components/lodging/StayCard";
 import SectionDivider from "@/components/lodging/SectionDivider";
@@ -23,42 +25,27 @@ import {
 
 export default function Lodging() {
   return (
-    <main className="min-h-screen bg-cream">
-      {/* Header */}
-      <div className="mx-auto max-w-2xl px-6 pt-10 pb-6 text-center md:pt-24 md:pb-10">
-        <p className="mb-2 font-sans text-xs font-semibold uppercase tracking-[0.28em] text-bloodOrange md:mb-4 md:text-lg md:tracking-[0.3em]">
-          For Our Guests
-        </p>
+    <main className="flex-1 bg-cream">
+      <PageHeader
+        eyebrow="For our guests"
+        title={
+          <>
+            Where to <span className="text-olive">Stay</span>
+          </>
+        }
+        intro={
+          <>
+            We&apos;ve rounded up our favorite spots on the Leelanau Peninsula, all a short drive from The Foxglove Farm.
+          </>
+        }
+      />
 
-        <h1 className="font-display text-5xl leading-none text-stone-800 md:text-7xl">
-          Where to <span className="italic text-olive">Stay</span>
-        </h1>
-
-        <p className="mx-auto mt-4 max-w-lg font-sans text-sm leading-relaxed text-stone-600 md:mt-6 md:text-2xl">
-          We&apos;ve rounded up our favorite spots on the Leelanau Peninsula,
-          all a short drive from The Foxglove Farm.
-        </p>
-      </div>
-
-      {/* Jump nav */}
-      <nav className="sticky top-0 z-40 mb-8 border-y border-olive/20 bg-cream/95 py-3 backdrop-blur md:mb-16 md:py-4">
-        <div className="mx-auto flex max-w-4xl flex-wrap justify-center gap-x-5 gap-y-1.5 px-4 md:gap-x-8 md:gap-y-2 md:px-6">
-          {jumpLinks.map((link) => (
-            <a
-              key={link.id}
-              href={`#${link.id}`}
-              className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-stone-600 transition-colors hover:text-bloodOrange md:text-sm md:tracking-widest"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      </nav>
+      <JumpMenu links={jumpLinks} />
 
       {/* Anchor Inn */}
       <section
         id="anchor-inn"
-        className="mx-auto max-w-5xl scroll-mt-20 px-6 md:px-16"
+        className="mx-auto max-w-5xl scroll-mt-20 px-6 pt-8 md:scroll-mt-28 lg:scroll-mt-32 md:px-16 md:pt-16"
       >
         <div className="grid gap-6 rounded-sm border border-bloodOrange/30 p-5 md:grid-cols-[1fr_2fr] md:gap-10 md:border-2 md:p-12">
           <div className="flex flex-col items-center gap-2 md:items-start md:gap-4">
@@ -104,7 +91,7 @@ export default function Lodging() {
       {/* Airbnb / VRBO */}
       <section
         id="airbnb"
-        className="mx-auto max-w-5xl scroll-mt-20 px-6 md:px-16"
+        className="mx-auto max-w-5xl scroll-mt-28 px-6 md:scroll-mt-36 lg:scroll-mt-44 md:px-16"
       >
         <div className="grid gap-6 md:grid-cols-[1fr_2fr] md:gap-10">
           <div className="flex flex-col items-center gap-2 md:items-start md:gap-4">
@@ -138,7 +125,7 @@ export default function Lodging() {
       {/* Leland */}
       <section
         id="leland"
-        className="mx-auto max-w-5xl scroll-mt-20 px-6 md:px-16"
+        className="mx-auto max-w-5xl scroll-mt-28 px-6 md:scroll-mt-36 lg:scroll-mt-44 md:px-16"
       >
         <div className="mb-6 flex flex-col items-center gap-2 md:mb-10 md:gap-4">
           <FishIcon className="h-12 w-12 text-olive md:h-20 md:w-20" />
@@ -160,7 +147,7 @@ export default function Lodging() {
       {/* Suttons Bay / Northport */}
       <section
         id="suttons-bay"
-        className="mx-auto max-w-5xl scroll-mt-20 px-6 md:px-16"
+        className="mx-auto max-w-5xl scroll-mt-28 px-6 md:scroll-mt-36 lg:scroll-mt-44 md:px-16"
       >
         <div className="mb-6 flex flex-col items-center gap-2 md:mb-10 md:gap-4">
           <WaveIcon className="h-12 w-12 text-bloodOrange md:h-20 md:w-20" />
@@ -182,7 +169,7 @@ export default function Lodging() {
       {/* Traverse City */}
       <section
         id="traverse-city"
-        className="mx-auto max-w-5xl scroll-mt-20 px-6 md:px-16"
+        className="mx-auto max-w-5xl scroll-mt-28 px-6 md:scroll-mt-36 lg:scroll-mt-44 md:px-16"
       >
         <div className="mb-6 flex flex-col items-center gap-2 md:mb-10 md:gap-4">
           <CityIcon className="h-12 w-12 text-bloodOrange md:h-20 md:w-20" />
@@ -209,7 +196,7 @@ export default function Lodging() {
       {/* Logistics */}
       <section
         id="logistics"
-        className="mx-auto max-w-5xl scroll-mt-20 px-6 pb-14 md:px-16 md:pb-24"
+        className="mx-auto max-w-5xl scroll-mt-28 px-6 md:scroll-mt-36 lg:scroll-mt-44 pb-14 md:px-16 md:pb-24"
       >
         <h2 className="mb-8 text-center font-display text-4xl text-stone-800 md:mb-12 md:text-5xl">
           Getting Here &amp; Settling In

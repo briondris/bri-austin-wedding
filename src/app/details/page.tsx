@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { features } from "@/config/features";
 import ComingSoon from "@/components/ComingSoon";
+import JumpMenu from "@/components/JumpMenu";
+import PageHeader from "@/components/PageHeader";
 import ArchedPhotos from "@/components/details/ArchedPhotos";
 import EventDetails from "@/components/details/EventDetails";
 import {
@@ -9,6 +11,7 @@ import {
 } from "@/components/RetroStripeDivider";
 import {
   anchorInnPhotos,
+  bridalShades,
   events,
   goodToKnow,
   jumpLinks,
@@ -26,38 +29,24 @@ export default function Details() {
 
   return (
     <main className="bg-cream">
-      <section className="mx-auto max-w-3xl px-6 py-12 text-center md:py-20">
-        <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-bloodOrange md:text-base">
-          For our guests
-        </p>
-        <h1 className="mb-5 font-display text-5xl leading-tight text-stone-800 md:mb-7 md:text-7xl">
-          Weekend <span className="text-olive">Details</span>
-        </h1>
-        <p className="text-lg leading-relaxed text-stone-600 md:text-xl">
-          Wildflowers, vinyl records, disco balls, and warm July nights. We&apos;re
-          dreaming of a weekend that feels whimsical and breezy, a little retro,
-          and a little dressed up. Here&apos;s what to expect at each event, and
-          what to wear.
-        </p>
-      </section>
+      <PageHeader
+        eyebrow="For our guests"
+        title={
+          <>
+            Weekend <span className="text-olive">Details</span>
+          </>
+        }
+        intro={
+          <>
+            Wildflowers, vinyl records, disco balls, and warm July nights.
+            We&apos;re dreaming of a weekend that feels whimsical and breezy, a
+            little retro, and a little dressed up. Here&apos;s what to expect at
+            each event, and what to wear.
+          </>
+        }
+      />
 
-      {/* Jump menu. On desktop it stays just below the site header. */}
-      <nav
-        aria-label="On this page"
-        className="z-40 border-y border-olive/20 bg-cream py-4 lg:sticky lg:top-[92px]"
-      >
-        <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-x-6 gap-y-3 px-4 md:gap-x-7 md:gap-y-2 md:px-6">
-          {jumpLinks.map((link) => (
-            <a
-              key={link.id}
-              href={`#${link.id}`}
-              className="text-sm font-semibold uppercase tracking-[0.1em] text-stone-700 transition-colors hover:text-bloodOrange"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      </nav>
+      <JumpMenu links={jumpLinks} />
 
       <div className="relative h-56 md:h-[26rem]">
         <Image
@@ -81,8 +70,7 @@ export default function Details() {
         </h2>
         <p className="mx-auto mb-10 max-w-xl text-lg leading-relaxed text-stone-600 md:text-xl">
           You don&apos;t have to match, but if you&apos;d like some inspiration,
-          these warm, retro shades will look right at home. We just ask that you
-          leave white and ivory to the bride.
+          these warm, retro shades will look right at home.
         </p>
         {/* Rows of 3 and 4 on small screens, one row on large ones */}
         <div className="flex flex-col gap-y-6 lg:flex-row lg:justify-center lg:gap-x-8">
@@ -103,6 +91,49 @@ export default function Details() {
               ))}
             </ul>
           ))}
+        </div>
+
+        <div className="mx-auto mt-12 max-w-md border-y-2 border-bloodOrange py-8 md:mt-14 md:max-w-xl md:py-10">
+          <h3 className="mb-3 font-display text-3xl text-bloodOrange md:text-4xl">
+            One Small Ask
+          </h3>
+          <p className="text-lg leading-relaxed text-stone-700 md:text-xl">
+            Please save{" "}
+            <strong className="font-bold text-stone-900">
+              white, ivory, off-white, and pale yellow
+            </strong>{" "}
+            for the bride. Any other color is wonderful, and the bolder the
+            better!
+          </p>
+          <ul className="mt-6 flex justify-center gap-x-5 md:gap-x-8">
+            {bridalShades.map(({ name, color }) => (
+              <li key={name} className="w-16">
+                <div
+                  className="relative mb-2 aspect-[3/4] w-full overflow-hidden rounded-t-full border border-stone-400"
+                  style={{ backgroundColor: color }}
+                >
+                  {/* Diagonal line, so these read as shades to skip */}
+                  <svg
+                    viewBox="0 0 30 40"
+                    aria-hidden="true"
+                    className="absolute inset-0 h-full w-full text-bloodOrange"
+                  >
+                    <line
+                      x1="0"
+                      y1="40"
+                      x2="30"
+                      y2="0"
+                      stroke="currentColor"
+                      strokeWidth="1"
+                    />
+                  </svg>
+                </div>
+                <span className="block text-xs font-semibold text-stone-700 md:text-sm">
+                  {name}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

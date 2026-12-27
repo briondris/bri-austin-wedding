@@ -19,7 +19,7 @@ export default function Nav() {
         <DesktopNav />
 
         <button
-          className="md:hidden flex flex-col gap-1.5 w-7"
+          className="lg:hidden flex flex-col gap-1.5 w-7"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >

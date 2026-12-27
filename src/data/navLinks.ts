@@ -7,6 +7,7 @@ const allLinks = [
   { href: "/lodging", label: "Lodging/Travel", enabled: true },
   { href: "/details", label: "Details", enabled: features.details },
   { href: "/thingstodo", label: "Things To Do", enabled: true },
+  { href: "/photos", label: "Photos", enabled: true },
   { href: "/registry", label: "Registry", enabled: features.registry },
 ];
 

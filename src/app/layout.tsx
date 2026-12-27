@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Damion, Figtree, Dawning_of_a_New_Day } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
+import ScrollToTop from "@/components/ScrollToTop";
 
 // Closest free match to Circular, used on the paper invites
 const sans = Figtree({
@@ -39,6 +40,7 @@ export default function RootLayout({
       className={`${sans.variable} ${script.variable} ${signature.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans bg-cream text-stone-800">
+        <ScrollToTop />
         <Nav />
         {children}
       </body>

@@ -8,6 +8,8 @@ import {
   SailboatIcon,
 } from "@/components/icons";
 
+import JumpMenu from "@/components/JumpMenu";
+import PageHeader from "@/components/PageHeader";
 import SpotLinks from "@/components/thingstodo/SpotLinks";
 import SpotRow from "@/components/thingstodo/SpotRow";
 import CategoryLabel from "@/components/thingstodo/CategoryLabel";
@@ -35,42 +37,27 @@ import {
 
 export default function ThingsToDo() {
   return (
-    <main className="min-h-screen bg-cream">
-      {/* Header */}
-      <div className="mx-auto max-w-2xl px-6 pt-10 pb-6 text-center md:pt-24 md:pb-10">
-        <p className="mb-2 font-sans text-xs font-semibold uppercase tracking-[0.28em] text-bloodOrange md:mb-4 md:text-lg md:tracking-[0.3em]">
-          Leelanau Peninsula
-        </p>
+    <main className="flex-1 bg-cream">
+      <PageHeader
+        eyebrow="Leelanau Peninsula"
+        title={
+          <>
+            Things <span className="text-olive">To Do</span>
+          </>
+        }
+        intro={
+          <>
+            If you&apos;re making a weekend of it, here are a few of our favorite spots nearby.
+          </>
+        }
+      />
 
-        <h1 className="font-display text-5xl leading-none text-stone-800 md:text-7xl">
-          Things <span className="italic text-olive">To Do</span>
-        </h1>
-
-        <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-stone-600 md:mt-6 md:text-xl">
-          If you&apos;re making a weekend of it, here are a few of our favorite
-          spots nearby.
-        </p>
-      </div>
-
-      {/* Jump nav */}
-      <nav className="sticky top-0 z-40 mb-2 border-y border-olive/20 bg-cream/95 py-3 backdrop-blur md:mb-4 md:py-4">
-        <div className="mx-auto flex max-w-3xl flex-wrap justify-center gap-x-5 gap-y-1.5 px-4 md:gap-x-8 md:gap-y-2 md:px-6">
-          {jumpLinks.map((link) => (
-            <a
-              key={link.id}
-              href={`#${link.id}`}
-              className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-stone-600 transition-colors hover:text-bloodOrange md:text-sm md:tracking-widest"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      </nav>
+      <JumpMenu links={jumpLinks} />
 
       {/* Wineries */}
       <section
         id="wineries"
-        className="scroll-mt-20 border-b border-bloodOrange/20 bg-olive px-6 py-10 text-cream md:px-16 md:py-20"
+        className="scroll-mt-20 md:scroll-mt-28 lg:scroll-mt-36 border-b border-bloodOrange/20 bg-olive px-6 py-10 text-cream md:px-16 md:py-20"
       >
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[2fr_1fr] md:gap-10">
           <div className="order-2 space-y-4 md:order-1 md:space-y-5">
@@ -89,7 +76,7 @@ export default function ThingsToDo() {
       {/* Hiking */}
       <section
         id="hiking"
-        className="scroll-mt-20 border-y border-cream/50 bg-apricot px-6 py-10 text-cream md:px-16 md:py-20"
+        className="scroll-mt-20 md:scroll-mt-28 lg:scroll-mt-36 border-y border-cream/50 bg-apricot px-6 py-10 text-cream md:px-16 md:py-20"
       >
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[1fr_2fr] md:gap-10">
           <div className="flex flex-col items-center gap-2 md:items-start md:gap-4">
@@ -118,7 +105,7 @@ export default function ThingsToDo() {
       {/* Suttons Bay */}
       <section
         id="suttons-bay"
-        className="scroll-mt-20 border-b border-bloodOrange/20 px-6 py-10 md:px-16 md:py-20"
+        className="scroll-mt-20 md:scroll-mt-28 lg:scroll-mt-36 border-b border-bloodOrange/20 px-6 py-10 md:px-16 md:py-20"
       >
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[2fr_1fr] md:gap-10">
           <div className="order-2 space-y-7 md:order-1 md:space-y-10">
@@ -172,7 +159,7 @@ export default function ThingsToDo() {
       {/* Leland */}
       <section
         id="leland"
-        className="scroll-mt-20 border-y border-cream/50 bg-olive px-6 py-10 text-cream md:px-16 md:py-20"
+        className="scroll-mt-20 md:scroll-mt-28 lg:scroll-mt-36 border-y border-cream/50 bg-olive px-6 py-10 text-cream md:px-16 md:py-20"
       >
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[1fr_2fr] md:gap-10">
           <div className="flex flex-col items-center gap-2 md:items-start md:gap-4">
@@ -229,7 +216,7 @@ export default function ThingsToDo() {
       {/* Traverse City */}
       <section
         id="traverse-city"
-        className="scroll-mt-20 px-6 py-10 md:px-16 md:py-20"
+        className="scroll-mt-20 md:scroll-mt-28 lg:scroll-mt-36 px-6 py-10 md:px-16 md:py-20"
       >
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[1fr_2fr] md:gap-10">
           <div className="flex flex-col items-center gap-2 md:items-start md:gap-4">
@@ -287,7 +274,7 @@ export default function ThingsToDo() {
       {/* Northport */}
       <section
         id="northport"
-        className="scroll-mt-20 border-t border-bloodOrange/20 bg-apricot px-6 py-10 text-cream md:px-16 md:py-20"
+        className="scroll-mt-20 md:scroll-mt-28 lg:scroll-mt-36 border-t border-bloodOrange/20 bg-apricot px-6 py-10 text-cream md:px-16 md:py-20"
       >
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[2fr_1fr] md:gap-10">
           <div className="order-2 space-y-4 md:order-1 md:space-y-5">
@@ -306,7 +293,7 @@ export default function ThingsToDo() {
       {/* Glen Arbor */}
       <section
         id="glen-arbor"
-        className="scroll-mt-20 border-t border-bloodOrange/20 bg-olive px-6 py-10 text-cream md:px-16 md:py-20"
+        className="scroll-mt-20 md:scroll-mt-28 lg:scroll-mt-36 border-t border-bloodOrange/20 bg-olive px-6 py-10 text-cream md:px-16 md:py-20"
       >
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[1fr_2fr] md:gap-10">
           <div className="flex flex-col items-center gap-2 md:items-start md:gap-4">

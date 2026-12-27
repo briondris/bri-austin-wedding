@@ -34,7 +34,7 @@ export const events: WeekendEvent[] = [
       "An outdoor ceremony in the meadow, then cocktail hour, a family-style dinner, and lots of dancing.",
     attire: "Cocktail attire with a retro twist",
     attireNote:
-      "A step up from Friday. Think colorful midi or long dresses, dressy jumpsuits, or a suit or jacket. We love a '70s touch like velvet, florals, wide collars, or a little sparkle.",
+      "A step up from Friday. Think colorful midi or long dresses, dressy jumpsuits, or a suit or jacket. We love a '70s touch like velvet, florals, wide collars, or a little sparkle. Please skip white, ivory, and pale yellow.",
     images: [
       {
         src: "/images/details/wildflower-dresses.jpg",
@@ -99,6 +99,13 @@ export const palette = [
   { name: "Blood Orange", className: "bg-bloodOrange" },
   { name: "Moss Green", className: "bg-mossGreen" },
   { name: "Olive", className: "bg-olive" },
+];
+
+// Shades we ask guests to skip
+export const bridalShades = [
+  { name: "White", color: "#ffffff" },
+  { name: "Ivory", color: "#f8f1de" },
+  { name: "Pale Yellow", color: "#fdf9d8" },
 ];
 
 export const goodToKnow = [
