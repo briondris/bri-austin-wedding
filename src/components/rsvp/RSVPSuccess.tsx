@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { features } from "@/config/features";
+import ExploreLinks from "./ExploreLinks";
 import { buttonClass } from "./styles";
 
 export default function RSVPSuccess({ comingCount }: { comingCount: number }) {
@@ -18,21 +18,12 @@ export default function RSVPSuccess({ comingCount }: { comingCount: number }) {
           : "Your RSVP is saved. Thank you for letting us know."}{" "}
         If anything changes, search your name again to update it.
       </p>
-      <div className="flex flex-col gap-3">
-        {isComing && (
-          <Link href="/lodging" className={buttonClass}>
-            Find a place to stay
-          </Link>
-        )}
-        {features.registry && (
-          <Link
-            href="/registry"
-            className="py-2 font-bold uppercase tracking-widest text-bloodOrange underline underline-offset-4 hover:text-olive"
-          >
-            Visit our registry
-          </Link>
-        )}
-      </div>
+      {isComing && (
+        <Link href="/lodging" className={`block ${buttonClass}`}>
+          Find a place to stay
+        </Link>
+      )}
+      <ExploreLinks />
     </div>
   );
 }

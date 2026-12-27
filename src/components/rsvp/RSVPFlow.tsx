@@ -5,6 +5,7 @@ import { searchGuests } from "@/actions/rsvp";
 import { MIN_SEARCH_LENGTH } from "@/lib/guestSearch";
 import type { Party } from "@/types/rsvp";
 import ErrorNotice from "./ErrorNotice";
+import ExploreLinks from "./ExploreLinks";
 import PartyForm from "./PartyForm";
 import RSVPSuccess from "./RSVPSuccess";
 import { partyName } from "./partyName";
@@ -121,6 +122,9 @@ export default function RSVPFlow() {
           </ErrorNotice>
         )}
       </div>
+
+      {/* Hidden while the form is open, so nobody loses a half-finished reply */}
+      <ExploreLinks />
     </div>
   );
 }

@@ -110,8 +110,261 @@ body {
   animation-delay: 1.74s;
 }
 
+/* --------------------------------
+   Home page icons (hover or tap)
+   Played by PlayfulIcon.tsx, 2s in total
+--------------------------------- */
+
+[class*="play-"] > svg {
+  overflow: visible;
+}
+
+/* Calendar: falls apart, then snaps back together */
+@keyframes iconScatter {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  8% {
+    transform: translateY(-5px);
+  }
+
+  40%,
+  52% {
+    transform: translate(var(--x), var(--y)) rotate(var(--r));
+  }
+
+  80% {
+    transform: translateY(-3px) scale(1.06);
+  }
+}
+
+.play-calendar > svg > * {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: iconScatter 1.9s ease-in-out;
+}
+
+.play-calendar > svg > :nth-child(1) {
+  --x: 0px;
+  --y: 0px;
+  --r: -8deg;
+}
+
+.play-calendar > svg > :nth-child(2) {
+  --x: -8px;
+  --y: -10px;
+  --r: -14deg;
+}
+
+.play-calendar > svg > :nth-child(3) {
+  --x: -16px;
+  --y: -16px;
+  --r: -50deg;
+}
+
+.play-calendar > svg > :nth-child(4) {
+  --x: 16px;
+  --y: -18px;
+  --r: 55deg;
+}
+
+.play-calendar > svg > :nth-child(5) {
+  --x: -22px;
+  --y: 34px;
+  --r: -120deg;
+}
+
+.play-calendar > svg > :nth-child(6) {
+  --x: -4px;
+  --y: 42px;
+  --r: 160deg;
+}
+
+.play-calendar > svg > :nth-child(7) {
+  --x: 18px;
+  --y: 32px;
+  --r: 130deg;
+}
+
+.play-calendar > svg > :nth-child(8) {
+  --x: -14px;
+  --y: 26px;
+  --r: 200deg;
+}
+
+.play-calendar > svg > :nth-child(9) {
+  --x: 5px;
+  --y: 30px;
+  --r: -170deg;
+}
+
+.play-calendar > svg > :nth-child(10) {
+  --x: 24px;
+  --y: 22px;
+  --r: -140deg;
+}
+
+/* Plant: the leaves blow off, then grow back from the bottom up */
+@keyframes iconLeafFall {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+
+  45% {
+    transform: translate(var(--x), var(--y)) rotate(var(--r));
+    opacity: 0;
+  }
+
+  46%,
+  55% {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  56% {
+    transform: scale(0);
+    opacity: 1;
+  }
+
+  85% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes iconSway {
+  0%,
+  55%,
+  100% {
+    transform: none;
+  }
+
+  15% {
+    transform: rotate(9deg);
+  }
+
+  30% {
+    transform: rotate(-7deg);
+  }
+
+  42% {
+    transform: rotate(4deg);
+  }
+}
+
+.play-leaf > svg {
+  transform-origin: 50% 86%;
+  animation: iconSway 1.9s ease-in-out;
+}
+
+.play-leaf > svg > :nth-child(n + 2) {
+  transform-box: view-box;
+  animation: iconLeafFall 1.6s ease-in-out both;
+}
+
+.play-leaf > svg > :nth-child(2) {
+  --x: -14px;
+  --y: 70px;
+  --r: -110deg;
+  transform-origin: 50px 30px;
+  animation-delay: 0.3s;
+}
+
+.play-leaf > svg > :nth-child(3) {
+  --x: -34px;
+  --y: 48px;
+  --r: -150deg;
+  transform-origin: 49px 45px;
+  animation-delay: 0.2s;
+}
+
+.play-leaf > svg > :nth-child(4) {
+  --x: 30px;
+  --y: 52px;
+  --r: 140deg;
+  transform-origin: 51px 45px;
+  animation-delay: 0.24s;
+}
+
+.play-leaf > svg > :nth-child(5) {
+  --x: -26px;
+  --y: 30px;
+  --r: -120deg;
+  transform-origin: 49px 67px;
+  animation-delay: 0.1s;
+}
+
+.play-leaf > svg > :nth-child(6) {
+  --x: 32px;
+  --y: 32px;
+  --r: 160deg;
+  transform-origin: 51px 67px;
+  animation-delay: 0.14s;
+}
+
+.play-leaf > svg > :nth-child(7) {
+  --x: -22px;
+  --y: 14px;
+  --r: -90deg;
+  transform-origin: 50px 85px;
+  animation-delay: 0s;
+}
+
+.play-leaf > svg > :nth-child(8) {
+  --x: 24px;
+  --y: 14px;
+  --r: 100deg;
+  transform-origin: 50px 85px;
+  animation-delay: 0.04s;
+}
+
+/* Waves: roll and swell one after another */
+@keyframes iconRoll {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  20% {
+    transform: translate(-12px, -4px) scaleY(1.9);
+  }
+
+  45% {
+    transform: translate(12px, 3px) scaleY(-1.5);
+  }
+
+  70% {
+    transform: translate(-7px, -2px) scaleY(1.5);
+  }
+}
+
+.play-wave > svg > * {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: iconRoll 1.6s ease-in-out;
+}
+
+.play-wave > svg > :nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.play-wave > svg > :nth-child(3) {
+  animation-delay: 0.3s;
+}
+
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
+  [class*="play-"] > svg,
+  [class*="play-"] > svg > * {
+    animation: none !important;
+  }
+
   .retro-stripe-enter,
   .retro-stripe-pulse {
     animation: none;

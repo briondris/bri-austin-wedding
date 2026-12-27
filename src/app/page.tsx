@@ -1,6 +1,7 @@
 import Link from "next/link";
 import FadeImage from "@/components/UnrollImage";
 import { CalendarIcon, LeafIcon, WaveIcon } from "@/components/icons";
+import PlayfulIcon from "@/components/PlayfulIcon";
 import {
   RetroStripeDividerTop,
   RetroStripeDividerBottom,
@@ -80,32 +81,41 @@ export default function Home() {
           </div>
 
           <div className="mx-auto mt-5 grid max-w-4xl grid-cols-3 md:mt-8">
-            <div className="flex items-center justify-center gap-2 px-2 text-center md:gap-4 md:px-6">
+            <PlayfulIcon
+              animation="calendar"
+              className="flex items-center justify-center gap-2 px-2 text-center md:gap-4 md:px-6"
+            >
               <CalendarIcon className="h-8 w-8 shrink-0 text-bloodOrange md:h-11 md:w-11" />
               <p className="font-sans text-[11px] font-bold uppercase leading-snug tracking-[0.04em] text-offWhite md:text-sm md:tracking-[0.12em]">
                 July 31,
                 <br className="sm:hidden" />
                 2027
               </p>
-            </div>
+            </PlayfulIcon>
 
-            <div className="flex items-center justify-center gap-2 border-x border-cream/40 px-2 text-center md:gap-4 md:px-6">
+            <PlayfulIcon
+              animation="leaf"
+              className="flex items-center justify-center gap-2 border-x border-cream/40 px-2 text-center md:gap-4 md:px-6"
+            >
               <LeafIcon className="h-8 w-8 shrink-0 text-darkMoss md:h-11 md:w-11" />
               <p className="font-sans text-[11px] font-bold uppercase leading-snug tracking-[0.04em] text-offWhite md:text-sm md:tracking-[0.12em]">
                 The Foxglove Farm
                 <br />
                 Suttons Bay, MI
               </p>
-            </div>
+            </PlayfulIcon>
 
-            <div className="flex items-center justify-center gap-2 px-2 text-center md:gap-4 md:px-6">
+            <PlayfulIcon
+              animation="wave"
+              className="flex items-center justify-center gap-2 px-2 text-center md:gap-4 md:px-6"
+            >
               <WaveIcon className="h-8 w-8 shrink-0 text-bloodOrange md:h-11 md:w-11" />
               <p className="font-sans text-[11px] font-bold uppercase leading-snug tracking-[0.04em] text-offWhite md:text-sm md:tracking-[0.12em]">
                 Formal Invitation
                 <br />
                 To Follow
               </p>
-            </div>
+            </PlayfulIcon>
           </div>
         </div>
       </section>
@@ -309,6 +319,12 @@ export default function Home() {
               from that little patch of woods to planning a wedding in the woods
               of Michigan, turns out, we really love trees.
             </p>
+            <Link
+              href="/photos"
+              className="text-base font-bold uppercase tracking-widest text-offWhite hover:text-bloodOrange transition-colors border-b border-cream hover:border-bloodOrange pb-1"
+            >
+              See our engagement photos →
+            </Link>
           </div>
         </div>
       </section>

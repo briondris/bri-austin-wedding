@@ -70,7 +70,7 @@ export default function Schedule() {
   ];
 
   return (
-    <main className="bg-cream min-h-screen px-6 py-24">
+    <main className="bg-cream flex-1 px-6 py-24">
       <div className="max-w-2xl mx-auto text-center mb-20">
         <p className="font-sans font-semibold text-base md:text-lg uppercase tracking-[0.3em] text-apricot mb-4">
           Foxglove Farm

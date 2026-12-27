@@ -4,7 +4,7 @@ interface ComingSoonProps {
 
 export default function ComingSoon({ pageName }: ComingSoonProps) {
   return (
-    <main className="bg-cream min-h-screen flex items-center justify-center px-6 py-24 text-center">
+    <main className="bg-cream flex-1 flex items-center justify-center px-6 py-24 text-center">
       <div>
         <p className="font-sans font-semibold text-3xl uppercase tracking-[0.3em] text-apricot mb-4">
           Coming Soon
