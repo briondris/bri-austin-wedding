@@ -112,7 +112,7 @@ body {
 
 /* --------------------------------
    Home page icons (hover or tap)
-   Played by PlayfulIcon.tsx, 2s in total
+   Played by PlayfulIcon.tsx, 2.3s in total
 --------------------------------- */
 
 [class*="play-"] > svg {
@@ -127,16 +127,20 @@ body {
     transform: none;
   }
 
-  20% {
-    transform: translateY(-4px) rotate(-6deg);
+  15% {
+    transform: translateY(-5px) rotate(-9deg);
   }
 
-  45% {
-    transform: translateY(-2px) rotate(5deg);
+  35% {
+    transform: translateY(-4px) rotate(9deg);
   }
 
-  70% {
-    transform: rotate(-3deg);
+  55% {
+    transform: translateY(-3px) rotate(-7deg);
+  }
+
+  75% {
+    transform: translateY(-1px) rotate(4deg);
   }
 }
 
@@ -199,19 +203,20 @@ body {
   }
 }
 
+/* Starts a beat late, so a thumb has time to move out of the way */
 .play-calendar > svg > :first-child {
   transform-box: fill-box;
   transform-origin: center;
-  animation: iconShake 0.45s ease-in-out;
+  animation: iconShake 0.65s 0.15s ease-in-out;
 }
 
-/* Falls all at once, then lands line first and dates last */
+/* Falls near the end of the shake, then lands line first and dates last */
 .play-calendar > svg > :not(:first-child) {
   transform-box: fill-box;
   transform-origin: center;
   animation:
-    iconDrop 0.5s var(--fall) forwards,
-    iconLand 0.8s var(--land) forwards;
+    iconDrop 0.5s calc(var(--fall) + 0.35s) forwards,
+    iconLand 0.8s calc(var(--land) + 0.35s) forwards;
 }
 
 .play-calendar > svg > :nth-child(2) {

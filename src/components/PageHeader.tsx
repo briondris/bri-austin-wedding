@@ -14,7 +14,7 @@ export default function PageHeader({
   children,
 }: PageHeaderProps) {
   return (
-    <header className="mx-auto max-w-3xl px-6 pt-12 pb-10 text-center md:pt-20 md:pb-14">
+    <header className="mx-auto max-w-3xl px-6 pt-[66px] pb-10 text-center md:pt-[104px] md:pb-14">
       <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-bloodOrange md:text-base">
         {eyebrow}
       </p>

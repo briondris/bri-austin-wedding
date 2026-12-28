@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <main>
       {/* Hero */}
-      <section className="flex h-[75vh] min-h-[450px] w-full flex-col">
+      <section className="flex h-[calc(75vh+18px)] min-h-[468px] w-full md:h-[calc(75vh+24px)] md:min-h-[474px] flex-col">
         <div className="relative min-h-0 flex-1 w-full">
           <FadeImage
             src="/images/engagement/yes.jpg"
@@ -25,7 +25,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/20" />
 
           {/* Quote */}
-          <div className="absolute top-10 left-8 right-8 md:right-auto md:top-16 md:left-16 -rotate-3 max-w-[75%] sm:max-w-sm md:max-w-lg">
+          <div className="absolute top-[58px] left-8 right-8 md:right-auto md:top-[88px] md:left-16 -rotate-3 max-w-[75%] sm:max-w-sm md:max-w-lg">
             <p className="font-script text-xl sm:text-2xl md:text-2xl lg:text-3xl text-offWhite drop-shadow-md leading-snug">
               &quot;If I got you and you got me,
               <br />
@@ -62,17 +62,17 @@ export default function Home() {
             <Link
               href="/details"
               className="
-          border-b border-bloodOrange
+          border-b border-offWhite
           pb-1
           font-sans
           text-xs
           font-semibold
           uppercase
           tracking-[0.16em]
-          text-bloodOrange
+          text-offWhite
           transition-colors
-          hover:border-cream
-          hover:text-offWhite
+          hover:border-bloodOrange
+          hover:text-bloodOrange
           md:text-sm
         "
             >
