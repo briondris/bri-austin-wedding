@@ -1,13 +1,14 @@
 import { Spot } from "@/components/thingstodo/SpotLinks";
 
-export type SpotType = "active" | "food" | "cafes" | "sights";
+export type SpotType = "active" | "lake" | "food" | "cafes" | "sights";
 
 /** A spot can fit more than one filter, like a farmers market */
 export type ThingToDo = Spot & { types: SpotType[] };
 
 export const filters: { value: SpotType; label: string }[] = [
   { value: "active", label: "Active" },
-  { value: "food", label: "Food & Drinks" },
+  { value: "lake", label: "Lake" },
+  { value: "food", label: "Food" },
   { value: "cafes", label: "Cafés" },
   { value: "sights", label: "Sights" },
 ];
@@ -44,7 +45,7 @@ export const hiking: ThingToDo[] = [
       "Located in the Glen Arbor area. Intermediate hike down to a beach on Lake Michigan.",
     website: "https://www.nps.gov/slbe/",
     mapQuery: "Sleeping Bear Dunes National Lakeshore",
-    types: ["active", "sights"],
+    types: ["active", "sights", "lake"],
   },
   {
     name: "Clay Cliffs",
@@ -210,7 +211,7 @@ export const lelandBeach: ThingToDo[] = [
     name: "Van's Beach",
     description: "Easy access to Lake Michigan",
     mapQuery: "Van's Beach Leland MI",
-    types: ["sights"],
+    types: ["sights", "lake"],
   },
 ];
 
@@ -228,14 +229,14 @@ export const traverseCityActivities: ThingToDo[] = [
     description: "Highly recommend the sunset cruise",
     website: "https://www.nauti-cat.com/",
     mapQuery: "Nauticat Cruises Traverse City MI",
-    types: ["sights"],
+    types: ["sights", "lake"],
   },
   {
     name: "Paddle TC",
     description: "Kayak and paddleboard rentals and tours",
     website: "https://paddletc.com/",
     mapQuery: "Paddle TC Traverse City MI",
-    types: ["active"],
+    types: ["active", "lake"],
   },
   {
     name: "Sarah Hardy Farmers Market",
@@ -328,7 +329,7 @@ export const traverseCityBeach: ThingToDo[] = [
     website:
       "https://www.traversecitymi.gov/community/recreation-directory/clinch-park-beach/clinch-park.html",
     mapQuery: "Clinch Park Beach Traverse City MI",
-    types: ["sights"],
+    types: ["sights", "lake"],
   },
 ];
 
@@ -402,7 +403,7 @@ export const glenArborActivities: ThingToDo[] = [
     description:
       "Glen Arbor is the gateway to the Dunes — see the Hiking section above",
     mapQuery: "Sleeping Bear Dunes National Lakeshore",
-    types: ["active", "sights"],
+    types: ["active", "sights", "lake"],
   },
   {
     name: "Crystal River Outfitters",
@@ -410,6 +411,6 @@ export const glenArborActivities: ThingToDo[] = [
       "Canoe and kayak the Crystal River, plus bike rentals and shopping",
     website: "https://crystalriveroutfitters.com/",
     mapQuery: "Crystal River Outfitters Glen Arbor MI",
-    types: ["active"],
+    types: ["active", "lake"],
   },
 ];
