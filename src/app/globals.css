@@ -119,91 +119,162 @@ body {
   overflow: visible;
 }
 
-/* Calendar: falls apart, then snaps back together */
-@keyframes iconScatter {
+/* Calendar: the square gives a quick shake, the pieces inside it fall away, then
+   they drop back in from the top and bounce */
+@keyframes iconShake {
   0%,
   100% {
     transform: none;
   }
 
-  8% {
-    transform: translateY(-5px);
+  20% {
+    transform: translateY(-4px) rotate(-6deg);
   }
 
-  40%,
-  52% {
-    transform: translate(var(--x), var(--y)) rotate(var(--r));
+  45% {
+    transform: translateY(-2px) rotate(5deg);
+  }
+
+  70% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes iconDrop {
+  0% {
+    transform: none;
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+
+  18% {
+    transform: translateY(-6px);
+    animation-timing-function: ease-in;
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(var(--x), 115px) rotate(var(--r));
+    opacity: 0;
+  }
+}
+
+@keyframes iconLand {
+  0% {
+    transform: translateY(-85px);
+    opacity: 0;
+    animation-timing-function: ease-in;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  48% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+
+  64% {
+    transform: translateY(-12px);
+    animation-timing-function: ease-in;
   }
 
   80% {
-    transform: translateY(-3px) scale(1.06);
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+
+  90% {
+    transform: translateY(-4px);
+    animation-timing-function: ease-in;
+  }
+
+  100% {
+    transform: none;
+    opacity: 1;
   }
 }
 
-.play-calendar > svg > * {
+.play-calendar > svg > :first-child {
   transform-box: fill-box;
   transform-origin: center;
-  animation: iconScatter 1.9s ease-in-out;
+  animation: iconShake 0.45s ease-in-out;
 }
 
-.play-calendar > svg > :nth-child(1) {
-  --x: 0px;
-  --y: 0px;
-  --r: -8deg;
+/* Falls all at once, then lands line first and dates last */
+.play-calendar > svg > :not(:first-child) {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    iconDrop 0.5s var(--fall) forwards,
+    iconLand 0.8s var(--land) forwards;
 }
 
 .play-calendar > svg > :nth-child(2) {
-  --x: -8px;
-  --y: -10px;
+  --x: 4px;
   --r: -14deg;
+  --fall: 0.08s;
+  --land: 0.6s;
 }
 
 .play-calendar > svg > :nth-child(3) {
-  --x: -16px;
-  --y: -16px;
-  --r: -50deg;
+  --x: -10px;
+  --r: -60deg;
+  --fall: 0.04s;
+  --land: 0.7s;
 }
 
 .play-calendar > svg > :nth-child(4) {
-  --x: 16px;
-  --y: -18px;
-  --r: 55deg;
+  --x: 10px;
+  --r: 70deg;
+  --fall: 0.06s;
+  --land: 0.76s;
 }
 
 .play-calendar > svg > :nth-child(5) {
-  --x: -22px;
-  --y: 34px;
+  --x: -14px;
   --r: -120deg;
+  --fall: 0s;
+  --land: 0.86s;
 }
 
 .play-calendar > svg > :nth-child(6) {
-  --x: -4px;
-  --y: 42px;
-  --r: 160deg;
+  --x: -3px;
+  --r: 150deg;
+  --fall: 0.05s;
+  --land: 0.9s;
 }
 
 .play-calendar > svg > :nth-child(7) {
-  --x: 18px;
-  --y: 32px;
+  --x: 13px;
   --r: 130deg;
+  --fall: 0.02s;
+  --land: 0.94s;
 }
 
 .play-calendar > svg > :nth-child(8) {
-  --x: -14px;
-  --y: 26px;
-  --r: 200deg;
+  --x: -10px;
+  --r: 180deg;
+  --fall: 0.07s;
+  --land: 0.98s;
 }
 
 .play-calendar > svg > :nth-child(9) {
-  --x: 5px;
-  --y: 30px;
-  --r: -170deg;
+  --x: 4px;
+  --r: -160deg;
+  --fall: 0.03s;
+  --land: 1.02s;
 }
 
 .play-calendar > svg > :nth-child(10) {
-  --x: 24px;
-  --y: 22px;
+  --x: 15px;
   --r: -140deg;
+  --fall: 0.09s;
+  --land: 1.06s;
 }
 
 /* Plant: the leaves blow off, then grow back from the bottom up */
