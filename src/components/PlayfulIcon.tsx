@@ -9,7 +9,7 @@ interface PlayfulIconProps {
   children: React.ReactNode;
 }
 
-const DURATION_MS = 2000;
+const DURATION_MS = 2300;
 
 // Plays an icon animation on hover or tap. It always runs to the end, so the
 // pieces never snap back halfway when the mouse leaves.
@@ -39,7 +39,11 @@ export default function PlayfulIcon({
 
   return (
     <div
-      onPointerEnter={play}
+      // On touch screens this fires while the finger still covers the icon, so
+      // taps wait for the click, which comes when the finger lifts
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") play();
+      }}
       onClick={play}
       className={`${className} ${playing ? `play-${animation}` : ""}`}
     >
