@@ -64,7 +64,7 @@ export default function Details() {
       {/* Colors */}
       <section
         id="colors"
-        className="scroll-mt-20 px-6 py-12 text-center md:scroll-mt-28 lg:scroll-mt-32 md:px-16 md:py-20"
+        className="scroll-mt-32 px-6 py-12 text-center md:px-16 md:py-20"
       >
         <h2 className="mb-4 font-display text-4xl text-stone-800 md:text-5xl">
           Our Colors
@@ -138,9 +138,30 @@ export default function Details() {
         </div>
       </section>
 
+      {/* Good to know */}
+      <RetroStripeDividerBottom />
+      <section
+        id="good-to-know"
+        className="scroll-mt-32 bg-apricot px-6 py-12 md:px-16 md:py-20"
+      >
+        <h2 className="mb-8 text-center font-display text-4xl text-offWhite md:mb-10 md:text-5xl">
+          Good to Know
+        </h2>
+        <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-3 md:gap-8">
+          {goodToKnow.map(({ title, text }) => (
+            <div key={title} className="rounded-sm bg-cream p-6 md:p-8">
+              <h3 className="mb-2 font-sans text-xl font-bold text-bloodOrange">
+                {title}
+              </h3>
+              <p className="text-lg leading-relaxed text-stone-600">{text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <RetroStripeDividerTop />
+
       {/* Events */}
-      <section className="mx-auto flex max-w-5xl flex-col gap-12 px-6 pb-14 md:gap-16 md:px-16 md:pb-24">
-        <hr className={lineClass} />
+      <section className="mx-auto flex max-w-5xl flex-col gap-12 px-6 py-14 md:gap-16 md:px-16 md:py-20">
         <EventDetails event={welcomeDinner} />
         <hr className={lineClass} />
         <EventDetails event={wedding} />
@@ -167,28 +188,6 @@ export default function Details() {
           See the Q&amp;A
         </Link>
       </div>
-
-      {/* Good to know */}
-      <RetroStripeDividerBottom />
-      <section
-        id="good-to-know"
-        className="scroll-mt-20 bg-apricot px-6 py-12 md:scroll-mt-32 lg:scroll-mt-36 md:px-16 md:py-20"
-      >
-        <h2 className="mb-8 text-center font-display text-4xl text-offWhite md:mb-10 md:text-5xl">
-          Good to Know
-        </h2>
-        <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-3 md:gap-8">
-          {goodToKnow.map(({ title, text }) => (
-            <div key={title} className="rounded-sm bg-cream p-6 md:p-8">
-              <h3 className="mb-2 font-sans text-xl font-bold text-bloodOrange">
-                {title}
-              </h3>
-              <p className="text-lg leading-relaxed text-stone-600">{text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      <RetroStripeDividerTop />
     </main>
   );
 }

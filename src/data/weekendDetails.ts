@@ -93,8 +93,8 @@ export const anchorInnPhotos = [
 
 export const jumpLinks = [
   { id: "colors", label: "Our Colors" },
-  ...events.map(({ id, name }) => ({ id, label: name })),
   { id: "good-to-know", label: "Good to Know" },
+  ...events.map(({ id, name }) => ({ id, label: name })),
 ];
 
 export const palette = [
