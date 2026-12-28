@@ -27,11 +27,20 @@ export default function EventDetails({
         <h2 className="mb-2 font-display text-4xl text-stone-800 md:text-5xl">
           {event.name}
         </h2>
-        <p className="mb-6 text-lg font-semibold text-stone-700">
+        <p className="mb-4 text-lg font-semibold text-stone-700">
           {event.place}
           <br />
           {event.time}
         </p>
+        <a
+          href={`https://maps.google.com/?q=${encodeURIComponent(event.mapQuery)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Map to ${event.place} (${event.name})`}
+          className="mb-6 inline-block rounded-full border border-olive/40 px-5 py-2 font-sans text-sm font-semibold uppercase tracking-wide text-olive transition-colors hover:bg-olive hover:text-cream"
+        >
+          Map
+        </a>
 
         <h3 className={labelClass}>What to expect</h3>
         <p className="mb-5 text-lg leading-relaxed text-stone-600">

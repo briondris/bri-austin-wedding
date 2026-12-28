@@ -14,6 +14,8 @@ interface PartyFormProps {
   onSuccess: (comingCount: number) => void;
 }
 
+const choiceClass =
+  "cursor-pointer rounded-sm border-2 border-olive/40 bg-white/50 px-2 py-3 text-center font-semibold text-stone-800 transition-colors hover:border-olive has-checked:border-darkMoss has-checked:bg-darkMoss has-checked:text-cream has-focus-visible:ring-2 has-focus-visible:ring-olive";
 const DIETARY_PLACEHOLDER = "Allergies or dietary restrictions (optional)";
 
 export default function PartyForm({ party, onBack, onSuccess }: PartyFormProps) {
@@ -26,8 +28,9 @@ export default function PartyForm({ party, onBack, onSuccess }: PartyFormProps) 
   );
   const [extras, setExtras] = useState(
     Array.from({ length: party.extraGuests }, () => ({
-      coming: false,
+      coming: null as boolean | null,
       name: "",
+      relationship: "",
       dietary: "",
     }))
   );
@@ -35,6 +38,8 @@ export default function PartyForm({ party, onBack, onSuccess }: PartyFormProps) 
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
 
+  // One extra guest gets a yes/no question, several get a checkbox each
+  const isPlusOne = party.extraGuests === 1 && party.extraLabel === "guest";
   const someoneIsComing = answers.some((a) => a.attending);
   const comingExtras = someoneIsComing ? extras.filter((e) => e.coming) : [];
 
@@ -60,7 +65,11 @@ export default function PartyForm({ party, onBack, onSuccess }: PartyFormProps) 
       const result = await submitRSVP({
         partyId: party.id,
         guests: answers.map((a) => ({ ...a, attending: a.attending === true })),
-        extras: comingExtras.map(({ name, dietary }) => ({ name, dietary })),
+        extras: comingExtras.map(({ name, relationship, dietary }) => ({
+          name,
+          relationship,
+          dietary,
+        })),
         songRequest,
         message,
       });
@@ -110,10 +119,7 @@ export default function PartyForm({ party, onBack, onSuccess }: PartyFormProps) 
               { value: true, label: "Will be there" },
               { value: false, label: "Can't make it" },
             ].map(({ value, label }) => (
-              <label
-                key={label}
-                className="cursor-pointer rounded-sm border-2 border-olive/40 bg-white/50 px-2 py-3 text-center font-semibold text-stone-800 transition-colors hover:border-olive has-checked:border-darkMoss has-checked:bg-darkMoss has-checked:text-cream has-focus-visible:ring-2 has-focus-visible:ring-olive"
-              >
+              <label key={label} className={choiceClass}>
                 <input
                   type="radio"
                   name={`attending-${guest.id}`}
@@ -144,8 +150,8 @@ export default function PartyForm({ party, onBack, onSuccess }: PartyFormProps) 
           <legend className="px-1 text-lg font-bold text-stone-800">
             {party.extraLabel === "child"
               ? "Bringing the kids?"
-              : extras.length === 1
-              ? "Bringing a guest?"
+              : isPlusOne
+              ? "Would you like to bring a plus-one?"
               : "Who else is coming?"}
           </legend>
           {extras.map((extra, i) => {
@@ -153,16 +159,37 @@ export default function PartyForm({ party, onBack, onSuccess }: PartyFormProps) 
             const title = extras.length === 1 ? kind : `${kind} ${i + 1}`;
             return (
               <div key={i} className="flex flex-col gap-3">
-                <Checkbox
-                  checked={extra.coming}
-                  onChange={(coming) => updateExtra(i, { coming })}
-                >
-                  <span className="text-base font-semibold">
-                    {extras.length === 1
-                      ? "Yes, I'm bringing a guest"
-                      : `${title} is coming`}
-                  </span>
-                </Checkbox>
+                {isPlusOne ? (
+                  <div className="grid grid-cols-2 gap-3">
+                    {[
+                      { value: true, label: "Yes, please" },
+                      { value: false, label: "No, just me" },
+                    ].map(({ value, label }) => (
+                      <label key={label} className={choiceClass}>
+                        <input
+                          type="radio"
+                          name="plus-one"
+                          required
+                          checked={extra.coming === value}
+                          onChange={() => updateExtra(i, { coming: value })}
+                          className="sr-only"
+                        />
+                        {party.guests.length > 1 && !value
+                          ? "No, just us"
+                          : label}
+                      </label>
+                    ))}
+                  </div>
+                ) : (
+                  <Checkbox
+                    checked={extra.coming === true}
+                    onChange={(coming) => updateExtra(i, { coming })}
+                  >
+                    <span className="text-base font-semibold">
+                      {`${title} is coming`}
+                    </span>
+                  </Checkbox>
+                )}
                 {extra.coming && (
                   <>
                     <input
@@ -173,6 +200,18 @@ export default function PartyForm({ party, onBack, onSuccess }: PartyFormProps) 
                       onChange={(e) => updateExtra(i, { name: e.target.value })}
                       className={inputClass}
                     />
+                    {isPlusOne && (
+                      <input
+                        aria-label="Who are they to you?"
+                        placeholder="Who are they to you? (partner, friend...)"
+                        value={extra.relationship}
+                        maxLength={100}
+                        onChange={(e) =>
+                          updateExtra(i, { relationship: e.target.value })
+                        }
+                        className={inputClass}
+                      />
+                    )}
                     <input
                       aria-label={`Allergies or dietary restrictions for ${title}`}
                       placeholder={DIETARY_PLACEHOLDER}
@@ -232,7 +271,7 @@ export default function PartyForm({ party, onBack, onSuccess }: PartyFormProps) 
       {status === "error" && (
         <ErrorNotice title="Your RSVP did not go through">
           Your answers are still here, so please press the button to try again.
-          If it keeps happening, tell us directly.
+          Still not working?
         </ErrorNotice>
       )}
 

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { features } from "@/config/features";
 import ComingSoon from "@/components/ComingSoon";
 import JumpMenu from "@/components/JumpMenu";
@@ -154,6 +155,18 @@ export default function Details() {
           <ArchedPhotos images={anchorInnPhotos} />
         </div>
       </section>
+
+      <div className="px-6 pb-14 text-center md:pb-24">
+        <p className="mb-5 text-lg text-stone-700 md:text-xl">
+          Wondering about parking, food, or flights?
+        </p>
+        <Link
+          href="/questions"
+          className="inline-block rounded-sm bg-bloodOrange px-8 py-3 font-bold uppercase tracking-widest text-cream transition-colors hover:bg-olive md:text-lg"
+        >
+          See the Q&amp;A
+        </Link>
+      </div>
 
       {/* Good to know */}
       <RetroStripeDividerBottom />

@@ -8,7 +8,7 @@ export default function DesktopNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="hidden lg:flex gap-8 text-base font-bold tracking-wider uppercase">
+    <nav className="hidden lg:flex gap-8 text-sm font-bold tracking-wider uppercase">
       {navLinks.slice(1).map((link) => {
         const isActive = pathname === link.href;
 

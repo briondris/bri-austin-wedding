@@ -3,6 +3,7 @@ import { features } from "@/config/features";
 
 const links = [
   { href: "/details", label: "Weekend details", enabled: features.details },
+  { href: "/questions", label: "Q&A", enabled: true },
   { href: "/lodging", label: "Places to stay", enabled: true },
   { href: "/thingstodo", label: "Things to do", enabled: true },
   { href: "/photos", label: "Engagement photos", enabled: true },
