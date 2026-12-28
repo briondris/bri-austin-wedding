@@ -39,11 +39,11 @@ export const questions: Question[] = [
   {
     question: "Where can I eat or get groceries near where I'm staying?",
     answer: [
-      "Whether you're at the Anchor Inn or an Airbnb, there are good options nearby. We've listed our favorite restaurants by town on our things to do page.",
+      "Whether you're at the Anchor Inn or an Airbnb, there are good options nearby. You'll find our favorite restaurants, cafés, and wineries on our things to do page.",
       "If you'd rather cook or stock up on snacks, our travel page has a list of local grocery stores and markets.",
     ],
     links: [
-      { href: "/thingstodo#suttons-bay", label: "See restaurants by town" },
+      { href: "/thingstodo?show=food", label: "See food and drinks" },
       { href: "/lodging#groceries", label: "See grocery stores" },
     ],
   },
