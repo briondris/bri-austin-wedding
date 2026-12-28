@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 interface JumpMenuProps {
   links: { id: string; label: string }[];
+  /** Optional second row that stays in view with the links */
+  children?: React.ReactNode;
 }
 
 // How far past its resting spot a section can be and still count as current
@@ -68,7 +70,9 @@ function Arrow({ side, onClick }: ArrowProps) {
 // Links to sections further down the page. Stays just below the site header
 // (86px on phones, 92px from md up), so each section needs enough scroll
 // margin to clear both. On small screens it is one row that swipes sideways.
-export default function JumpMenu({ links }: JumpMenuProps) {
+// The space at the top sits behind the header's animated stripes, so the page
+// doesn't show through their gaps.
+export default function JumpMenu({ links, children }: JumpMenuProps) {
   const [current, setCurrent] = useState<string[]>([]);
   const [more, setMore] = useState({ left: false, right: false });
   const scroller = useRef<HTMLDivElement>(null);
@@ -136,36 +140,39 @@ export default function JumpMenu({ links }: JumpMenuProps) {
   return (
     <nav
       aria-label="On this page"
-      className="sticky top-[86px] z-40 border-y border-olive/20 bg-cream md:top-[92px]"
+      className="sticky top-[68px] z-40 -mt-[18px] border-b border-olive/20 bg-cream pt-[18px] md:-mt-6 md:pt-6"
     >
-      <div
-        ref={scroller}
-        onScroll={updateMore}
-        style={{ maskImage: fade }}
-        className="relative overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        <div className="mx-auto flex w-max gap-x-5 px-6 md:gap-x-7">
-          {links.map(({ id, label }) => {
-            const isCurrent = current.includes(id);
-            return (
-              <a
-                key={id}
-                href={`#${id}`}
-                aria-current={isCurrent ? "location" : undefined}
-                className={`border-b-2 pt-3 pb-2.5 text-[13px] leading-5 font-semibold whitespace-nowrap uppercase tracking-[0.08em] transition-colors hover:text-bloodOrange ${
-                  isCurrent
-                    ? "border-bloodOrange text-bloodOrange"
-                    : "border-transparent text-stone-700"
-                }`}
-              >
-                {label}
-              </a>
-            );
-          })}
+      <div className="relative border-t border-olive/20">
+        <div
+          ref={scroller}
+          onScroll={updateMore}
+          style={{ maskImage: fade }}
+          className="relative overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <div className="mx-auto flex w-max gap-x-5 px-6 md:gap-x-7">
+            {links.map(({ id, label }) => {
+              const isCurrent = current.includes(id);
+              return (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  aria-current={isCurrent ? "location" : undefined}
+                  className={`border-b-2 pt-3 pb-2.5 text-[13px] leading-5 font-semibold whitespace-nowrap uppercase tracking-[0.08em] transition-colors hover:text-bloodOrange ${
+                    isCurrent
+                      ? "border-bloodOrange text-bloodOrange"
+                      : "border-transparent text-stone-700"
+                  }`}
+                >
+                  {label}
+                </a>
+              );
+            })}
+          </div>
         </div>
+        {more.left && <Arrow side="left" onClick={() => moveRow(-1)} />}
+        {more.right && <Arrow side="right" onClick={() => moveRow(1)} />}
       </div>
-      {more.left && <Arrow side="left" onClick={() => moveRow(-1)} />}
-      {more.right && <Arrow side="right" onClick={() => moveRow(1)} />}
+      {children}
     </nav>
   );
 }
