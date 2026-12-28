@@ -17,7 +17,7 @@ export default function Questions() {
 
       <div className="mx-auto max-w-3xl px-6 pb-14 md:pb-24">
         <div className="border-b-2 border-olive/30">
-          {questions.map(({ question, answer, link }) => (
+          {questions.map(({ question, answer, links }) => (
             <details
               key={question}
               className="group border-t-2 border-olive/30"
@@ -35,14 +35,15 @@ export default function Questions() {
                 {answer.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
-                {link && (
+                {links?.map((link) => (
                   <Link
+                    key={link.href}
                     href={link.href}
                     className="self-start font-bold text-bloodOrange underline underline-offset-4 transition-colors hover:text-olive"
                   >
                     {link.label} →
                   </Link>
-                )}
+                ))}
               </div>
             </details>
           ))}

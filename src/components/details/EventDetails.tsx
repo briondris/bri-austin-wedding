@@ -14,7 +14,7 @@ export default function EventDetails({
   return (
     <article
       id={event.id}
-      className={`scroll-mt-28 text-center md:scroll-mt-36 lg:scroll-mt-44 ${
+      className={`scroll-mt-40 text-center md:scroll-mt-44 ${
         hasPhotos
           ? "grid items-center gap-8 md:grid-cols-2 md:gap-14 md:text-left"
           : "mx-auto max-w-2xl"

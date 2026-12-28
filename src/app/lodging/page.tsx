@@ -45,7 +45,7 @@ export default function Lodging() {
       {/* Anchor Inn */}
       <section
         id="anchor-inn"
-        className="mx-auto max-w-5xl scroll-mt-20 px-6 pt-8 md:scroll-mt-28 lg:scroll-mt-32 md:px-16 md:pt-16"
+        className="mx-auto max-w-5xl scroll-mt-32 px-6 pt-8 md:px-16 md:pt-16"
       >
         <div className="grid gap-6 rounded-sm border border-bloodOrange/30 p-5 md:grid-cols-[1fr_2fr] md:gap-10 md:border-2 md:p-12">
           <div className="flex flex-col items-center gap-2 md:items-start md:gap-4">
@@ -97,7 +97,7 @@ export default function Lodging() {
       {/* Airbnb / VRBO */}
       <section
         id="airbnb"
-        className="mx-auto max-w-5xl scroll-mt-28 px-6 md:scroll-mt-36 lg:scroll-mt-44 md:px-16"
+        className="mx-auto max-w-5xl scroll-mt-40 px-6 md:scroll-mt-44 md:px-16"
       >
         <div className="grid gap-6 md:grid-cols-[1fr_2fr] md:gap-10">
           <div className="flex flex-col items-center gap-2 md:items-start md:gap-4">
@@ -131,7 +131,7 @@ export default function Lodging() {
       {/* Leland */}
       <section
         id="leland"
-        className="mx-auto max-w-5xl scroll-mt-28 px-6 md:scroll-mt-36 lg:scroll-mt-44 md:px-16"
+        className="mx-auto max-w-5xl scroll-mt-40 px-6 md:scroll-mt-44 md:px-16"
       >
         <div className="mb-6 flex flex-col items-center gap-2 md:mb-10 md:gap-4">
           <FishIcon className="h-12 w-12 text-olive md:h-20 md:w-20" />
@@ -153,7 +153,7 @@ export default function Lodging() {
       {/* Suttons Bay / Northport */}
       <section
         id="suttons-bay"
-        className="mx-auto max-w-5xl scroll-mt-28 px-6 md:scroll-mt-36 lg:scroll-mt-44 md:px-16"
+        className="mx-auto max-w-5xl scroll-mt-40 px-6 md:scroll-mt-44 md:px-16"
       >
         <div className="mb-6 flex flex-col items-center gap-2 md:mb-10 md:gap-4">
           <WaveIcon className="h-12 w-12 text-bloodOrange md:h-20 md:w-20" />
@@ -175,7 +175,7 @@ export default function Lodging() {
       {/* Traverse City */}
       <section
         id="traverse-city"
-        className="mx-auto max-w-5xl scroll-mt-28 px-6 md:scroll-mt-36 lg:scroll-mt-44 md:px-16"
+        className="mx-auto max-w-5xl scroll-mt-40 px-6 md:scroll-mt-44 md:px-16"
       >
         <div className="mb-6 flex flex-col items-center gap-2 md:mb-10 md:gap-4">
           <CityIcon className="h-12 w-12 text-bloodOrange md:h-20 md:w-20" />
@@ -202,7 +202,7 @@ export default function Lodging() {
       {/* Logistics */}
       <section
         id="logistics"
-        className="mx-auto max-w-5xl scroll-mt-28 px-6 md:scroll-mt-36 lg:scroll-mt-44 pb-14 md:px-16 md:pb-24"
+        className="mx-auto max-w-5xl scroll-mt-40 px-6 md:scroll-mt-44 pb-14 md:px-16 md:pb-24"
       >
         <h2 className="mb-8 text-center font-display text-4xl text-stone-800 md:mb-12 md:text-5xl">
           Getting Here &amp; Settling In
@@ -276,7 +276,10 @@ export default function Lodging() {
         </div>
 
         {/* Groceries */}
-        <div className="grid gap-5 md:grid-cols-[1fr_2fr] md:gap-10">
+        <div
+          id="groceries"
+          className="grid scroll-mt-40 gap-5 md:scroll-mt-44 md:grid-cols-[1fr_2fr] md:gap-10"
+        >
           <div className="flex flex-col items-center gap-2 md:items-start md:gap-4">
             <CartIcon className="h-14 w-14 text-bloodOrange md:h-24 md:w-24" />
 

@@ -57,7 +57,7 @@ export default function ThingsToDo() {
       {/* Wineries */}
       <section
         id="wineries"
-        className="scroll-mt-20 md:scroll-mt-28 lg:scroll-mt-36 border-b border-bloodOrange/20 bg-olive px-6 py-10 text-cream md:px-16 md:py-20"
+        className="scroll-mt-32 border-b border-bloodOrange/20 bg-olive px-6 py-10 text-cream md:px-16 md:py-20"
       >
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[2fr_1fr] md:gap-10">
           <div className="order-2 space-y-4 md:order-1 md:space-y-5">
@@ -76,7 +76,7 @@ export default function ThingsToDo() {
       {/* Hiking */}
       <section
         id="hiking"
-        className="scroll-mt-20 md:scroll-mt-28 lg:scroll-mt-36 border-y border-cream/50 bg-apricot px-6 py-10 text-cream md:px-16 md:py-20"
+        className="scroll-mt-32 border-y border-cream/50 bg-apricot px-6 py-10 text-cream md:px-16 md:py-20"
       >
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[1fr_2fr] md:gap-10">
           <div className="flex flex-col items-center gap-2 md:items-start md:gap-4">
@@ -105,7 +105,7 @@ export default function ThingsToDo() {
       {/* Suttons Bay */}
       <section
         id="suttons-bay"
-        className="scroll-mt-20 md:scroll-mt-28 lg:scroll-mt-36 border-b border-bloodOrange/20 px-6 py-10 md:px-16 md:py-20"
+        className="scroll-mt-32 border-b border-bloodOrange/20 px-6 py-10 md:px-16 md:py-20"
       >
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[2fr_1fr] md:gap-10">
           <div className="order-2 space-y-7 md:order-1 md:space-y-10">
@@ -159,7 +159,7 @@ export default function ThingsToDo() {
       {/* Leland */}
       <section
         id="leland"
-        className="scroll-mt-20 md:scroll-mt-28 lg:scroll-mt-36 border-y border-cream/50 bg-olive px-6 py-10 text-cream md:px-16 md:py-20"
+        className="scroll-mt-32 border-y border-cream/50 bg-olive px-6 py-10 text-cream md:px-16 md:py-20"
       >
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[1fr_2fr] md:gap-10">
           <div className="flex flex-col items-center gap-2 md:items-start md:gap-4">
@@ -216,7 +216,7 @@ export default function ThingsToDo() {
       {/* Traverse City */}
       <section
         id="traverse-city"
-        className="scroll-mt-20 md:scroll-mt-28 lg:scroll-mt-36 px-6 py-10 md:px-16 md:py-20"
+        className="scroll-mt-32 px-6 py-10 md:px-16 md:py-20"
       >
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[1fr_2fr] md:gap-10">
           <div className="flex flex-col items-center gap-2 md:items-start md:gap-4">
@@ -274,7 +274,7 @@ export default function ThingsToDo() {
       {/* Northport */}
       <section
         id="northport"
-        className="scroll-mt-20 md:scroll-mt-28 lg:scroll-mt-36 border-t border-bloodOrange/20 bg-apricot px-6 py-10 text-cream md:px-16 md:py-20"
+        className="scroll-mt-32 border-t border-bloodOrange/20 bg-apricot px-6 py-10 text-cream md:px-16 md:py-20"
       >
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[2fr_1fr] md:gap-10">
           <div className="order-2 space-y-4 md:order-1 md:space-y-5">
@@ -293,7 +293,7 @@ export default function ThingsToDo() {
       {/* Glen Arbor */}
       <section
         id="glen-arbor"
-        className="scroll-mt-20 md:scroll-mt-28 lg:scroll-mt-36 border-t border-bloodOrange/20 bg-olive px-6 py-10 text-cream md:px-16 md:py-20"
+        className="scroll-mt-32 border-t border-bloodOrange/20 bg-olive px-6 py-10 text-cream md:px-16 md:py-20"
       >
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[1fr_2fr] md:gap-10">
           <div className="flex flex-col items-center gap-2 md:items-start md:gap-4">
