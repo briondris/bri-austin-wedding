@@ -260,18 +260,7 @@ export default function SaveTheDateForm() {
 
           <p className="font-sans text-sm leading-relaxed text-stone-700 md:text-lg">
             Please reach out to Bri or Austin directly so we can get your
-            address the old-fashioned way — text or call{" "}
-            <a href="tel:+18622680148" className="font-semibold underline">
-              (862) 268-0148
-            </a>{" "}
-            or email{" "}
-            <a
-              href="mailto:bbondris@gmail.com"
-              className="font-semibold underline"
-            >
-              bbondris@gmail.com
-            </a>
-            .
+            address the old-fashioned way.
           </p>
         </div>
       )}

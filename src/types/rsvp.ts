@@ -18,7 +18,7 @@ export type SearchResult =
 export interface RSVPSubmission {
   partyId: string;
   guests: { guestId: string; attending: boolean; dietary: string }[];
-  extras: { name: string; dietary: string }[];
+  extras: { name: string; relationship: string; dietary: string }[];
   songRequest: string;
   message: string;
 }

@@ -90,7 +90,13 @@ export async function submitRSVP(
         dietary: g.attending ? clean(g.dietary) : "",
       })),
       p_extras: submission.extras.map((e) => ({
-        name: clean(e.name).trim() || "Guest (name to come)",
+        // Kept with the name so it shows up in the headcount list
+        name: [
+          clean(e.name).trim() || "Guest (name to come)",
+          clean(e.relationship).trim(),
+        ]
+          .filter(Boolean)
+          .join(" – "),
         dietary: clean(e.dietary),
       })),
       p_song: clean(submission.songRequest),

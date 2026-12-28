@@ -12,15 +12,7 @@ export default function ErrorNotice({
     >
       <p className="mb-1 text-lg font-bold text-bloodOrange">{title}</p>
       <p className="leading-relaxed">
-        {children} Text or call Bri at{" "}
-        <a href="tel:+18622680148" className="font-semibold underline">
-          (862) 268-0148
-        </a>{" "}
-        or email{" "}
-        <a href="mailto:bbondris@gmail.com" className="font-semibold underline">
-          bbondris@gmail.com
-        </a>
-        .
+        {children} Reach out to Bri or Austin directly.
       </p>
     </div>
   );

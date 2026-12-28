@@ -62,9 +62,15 @@ export default function Lodging() {
             </p>
 
             <p className="mb-3 text-sm leading-relaxed text-stone-600 md:mb-4 md:text-xl">
-              This is where we&apos;ve held a room block for the wedding. Please
-              reach out to us directly to check availability before booking —
-              space is limited!
+              This is where we&apos;ve held a room block for the wedding.
+              We&apos;re settling rooms for family first, then opening the rest
+              to friends. You&apos;ll hear from us in mid-January.
+            </p>
+
+            <p className="mb-3 text-sm leading-relaxed text-stone-600 md:mb-4 md:text-xl">
+              If you&apos;d like a room, reach out to Bri or Austin directly.
+              Rooms are first come, first served, so once they&apos;re gone,
+              they&apos;re gone. There are plenty of other places to stay below!
             </p>
 
             <p className="mb-3 text-sm leading-relaxed text-stone-600 md:mb-4 md:text-xl">

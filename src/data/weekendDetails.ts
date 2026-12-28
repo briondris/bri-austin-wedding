@@ -4,6 +4,7 @@ export interface WeekendEvent {
   name: string;
   time: string;
   place: string;
+  mapQuery: string;
   expect: string;
   attire: string;
   attireNote: string;
@@ -17,6 +18,8 @@ export const events: WeekendEvent[] = [
     name: "Welcome Dinner",
     time: "6 – 9 pm",
     place: "Starry Night Barn",
+    mapQuery:
+      "Starry Night Barn & Studios, 2363 N Jacobson Rd, Suttons Bay, MI 49682",
     expect:
       "Come hungry and ready to hang out. We're kicking off the weekend with a Mexican buffet and a relaxed night together at the beautiful Starry Night Barn.",
     attire: "Dressy casual",
@@ -30,6 +33,7 @@ export const events: WeekendEvent[] = [
     name: "The Wedding",
     time: "Ceremony at 3:30 pm, celebrating until 10 pm",
     place: "The Foxglove Farm",
+    mapQuery: "The Foxglove Farm, 3300 N Putnam Rd, Suttons Bay, MI 49682",
     expect:
       "An outdoor ceremony in the meadow, then cocktail hour, a family-style dinner, and lots of dancing.",
     attire: "Cocktail attire with a retro twist",
@@ -52,6 +56,7 @@ export const events: WeekendEvent[] = [
     name: "After Party",
     time: "11 pm – late",
     place: "Anchor Inn",
+    mapQuery: "Anchor Inn, 12068 S West Bay Shore Dr, Traverse City, MI 49684",
     expect:
       "The night keeps going at the Anchor Inn, and there will be a shuttle to and from.",
     attire: "Come as you are",
@@ -65,6 +70,7 @@ export const events: WeekendEvent[] = [
     name: "Farewell Breakfast",
     time: "9:30 am – 12 pm",
     place: "Anchor Inn",
+    mapQuery: "Anchor Inn, 12068 S West Bay Shore Dr, Traverse City, MI 49684",
     expect:
       "Stop by for a grab-and-go breakfast and one last hug before you head out.",
     attire: "Totally casual",

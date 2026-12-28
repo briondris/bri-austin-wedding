@@ -117,8 +117,7 @@ export default function RSVPFlow() {
 
         {status === "error" && (
           <ErrorNotice title="The search isn't working right now">
-            Please try again in a minute. If it keeps happening, we&apos;ll take
-            your RSVP directly.
+            Please try again in a minute. Still not working?
           </ErrorNotice>
         )}
       </div>
