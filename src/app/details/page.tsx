@@ -6,6 +6,8 @@ import JumpMenu from "@/components/JumpMenu";
 import PageHeader from "@/components/PageHeader";
 import ArchedPhotos from "@/components/details/ArchedPhotos";
 import EventDetails from "@/components/details/EventDetails";
+import ShuttleInfo from "@/components/details/ShuttleInfo";
+import WeekendTimeline from "@/components/details/WeekendTimeline";
 import {
   RetroStripeDividerBottom,
   RetroStripeDividerTop,
@@ -160,8 +162,15 @@ export default function Details() {
       </section>
       <RetroStripeDividerTop />
 
+      <ShuttleInfo />
+      <div className="mx-auto max-w-5xl px-6 pt-12 md:px-16 md:pt-16">
+        <hr className={lineClass} />
+      </div>
+      <WeekendTimeline />
+
       {/* Events */}
       <section className="mx-auto flex max-w-5xl flex-col gap-12 px-6 py-14 md:gap-16 md:px-16 md:py-20">
+        <hr className={lineClass} />
         <EventDetails event={welcomeDinner} />
         <hr className={lineClass} />
         <EventDetails event={wedding} />

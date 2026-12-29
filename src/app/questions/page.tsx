@@ -2,6 +2,19 @@ import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import { questions } from "@/data/questions";
 
+// Turns **words** in an answer into bold text
+function withBold(text: string) {
+  return text.split("**").map((piece, i) =>
+    i % 2 ? (
+      <strong key={i} className="text-stone-800">
+        {piece}
+      </strong>
+    ) : (
+      piece
+    )
+  );
+}
+
 export default function Questions() {
   return (
     <main className="flex-1 bg-cream">
@@ -32,18 +45,31 @@ export default function Questions() {
                 </span>
               </summary>
               <div className="flex flex-col gap-3 pb-7 text-lg leading-relaxed text-stone-700 md:text-xl">
-                {answer.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-                {links?.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="self-start font-bold text-bloodOrange underline underline-offset-4 transition-colors hover:text-olive"
-                  >
-                    {link.label} →
-                  </Link>
-                ))}
+                {answer.map((part) =>
+                  typeof part === "string" ? (
+                    <p key={part}>{withBold(part)}</p>
+                  ) : (
+                    <p key={part.label}>
+                      <strong className="text-stone-800">
+                        {part.label.endsWith("?") ? part.label : `${part.label}:`}
+                      </strong>{" "}
+                      {part.text}
+                    </p>
+                  )
+                )}
+                {links && (
+                  <div className="mt-2 flex flex-wrap gap-3">
+                    {links.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="rounded-sm bg-bloodOrange px-5 py-3 text-base leading-snug font-bold text-cream transition-colors hover:bg-olive md:text-lg"
+                      >
+                        {link.label} →
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </div>
             </details>
           ))}
