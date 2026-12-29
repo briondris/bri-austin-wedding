@@ -1,23 +1,6 @@
 import { Fragment } from "react";
-import { BusIcon } from "@/components/icons";
+import { BusIcon, PinIcon } from "@/components/icons";
 import { shuttleStops } from "@/data/shuttle";
-
-function PinIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.25"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="h-5 w-5"
-    >
-      <path d="M12 22s7-7.5 7-12.5a7 7 0 1 0-14 0C5 14.5 12 22 12 22z" />
-      <circle cx="12" cy="9.5" r="2.5" />
-    </svg>
-  );
-}
 
 export default function ShuttleInfo() {
   return (
@@ -67,7 +50,7 @@ export default function ShuttleInfo() {
                   aria-label={`Map to the ${stop.name} shuttle stop`}
                   className="mt-3 inline-flex items-center gap-1.5 rounded-full border-2 border-bloodOrange px-5 py-2 text-sm font-bold uppercase tracking-wide text-bloodOrange transition-colors hover:bg-bloodOrange hover:text-cream"
                 >
-                  <PinIcon />
+                  <PinIcon className="h-5 w-5" />
                   Map
                 </a>
               )}
