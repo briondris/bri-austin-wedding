@@ -47,13 +47,12 @@ function SpotList({ filter, onFilterChange }: SpotListProps) {
   return (
     <>
       <PageHeader
-        eyebrow="Leelanau Peninsula"
         title={
           <>
             Things <span className="text-olive">To Do</span>
           </>
         }
-        intro="If you're making a weekend of it, here are a few of our favorite spots nearby."
+        intro="A few of our favorite spots nearby."
       />
 
       <JumpMenu links={jumpLinks}>

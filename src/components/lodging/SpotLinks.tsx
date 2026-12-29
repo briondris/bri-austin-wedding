@@ -8,7 +8,7 @@ export interface Spot {
 }
 
 const linkClass =
-  "inline-flex items-center gap-1 rounded-full border-2 border-olive/50 px-3.5 py-1 text-sm font-bold text-olive transition-colors hover:bg-olive hover:text-cream md:text-base";
+  "inline-flex items-center gap-1 rounded-full border-2 border-olive/50 px-3.5 py-1 text-sm font-bold text-olive transition-colors hover:bg-olive hover:text-cream";
 
 export default function SpotLinks({ spot }: { spot: Spot }) {
   if (!spot.website && !spot.mapQuery) return null;

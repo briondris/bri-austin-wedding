@@ -5,4 +5,4 @@ export const labelClass =
   "mb-1.5 block font-sans text-sm font-bold uppercase tracking-widest text-bloodOrange";
 
 export const buttonClass =
-  "w-full rounded-sm bg-apricot px-4 py-3 text-center font-sans text-base font-bold uppercase tracking-widest text-cream transition-colors hover:bg-olive disabled:cursor-not-allowed disabled:opacity-60";
+  "w-full rounded-sm bg-bloodOrange px-4 py-3 text-center font-sans text-base font-bold uppercase tracking-widest text-cream transition-colors hover:bg-olive disabled:cursor-not-allowed disabled:opacity-60";
