@@ -1,28 +1,37 @@
-export interface PartyGuest {
+export interface InvitedGuest {
   id: string;
   name: string;
 }
 
-export interface Party {
+/** A person, couple or family that replies together */
+export interface Invitation {
   id: string;
-  guests: PartyGuest[];
-  extraGuests: number;
-  extraLabel: "guest" | "child";
+  guests: InvitedGuest[];
+  canBringPlusOne: boolean;
+  /** Family whose kids aren't already on the guest list by name */
+  asksAboutKids: boolean;
   hasReplied: boolean;
 }
 
 export type SearchResult =
-  | { success: true; parties: Party[] }
-  | { success: false };
+  { success: true; invitations: Invitation[] } | { success: false };
+
+export type EventAnswer = "yes" | "maybe" | "no";
+
+/** Null for anyone who isn't coming to the wedding */
+export interface EventAnswers {
+  welcomeDinner: EventAnswer | null;
+  farewellBreakfast: EventAnswer | null;
+}
 
 export interface RSVPSubmission {
-  partyId: string;
-  guests: { guestId: string; attending: boolean; dietary: string }[];
-  extras: { name: string; relationship: string; dietary: string }[];
+  invitationId: string;
+  guests: ({ id: string; coming: boolean; dietary: string } & EventAnswers)[];
+  plusOne: ({ name: string; dietary: string } & EventAnswers) | null;
+  kids: ({ count: number; dietary: string } & EventAnswers) | null;
   songRequest: string;
   message: string;
 }
 
-export interface RSVPResult {
-  success: boolean;
-}
+export type RSVPResult =
+  { success: true; isFamily: boolean } | { success: false };
