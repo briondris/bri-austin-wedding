@@ -93,7 +93,7 @@ const areas: Area[] = [
 ];
 
 const labelClass =
-  "absolute inline-flex -translate-y-1/2 items-center gap-0.5 whitespace-nowrap rounded-full px-1.5 py-1 text-[11px] leading-4 font-bold shadow-sm md:gap-1 md:px-3.5 md:py-1.5 md:text-base";
+  "absolute inline-flex -translate-y-1/2 items-center gap-0.5 whitespace-nowrap rounded-full px-1.5 py-1 text-[11px] leading-4 font-bold shadow-sm md:gap-1 md:px-2.5 md:text-sm";
 
 const placeLabel = ({ x, y, side }: Label) =>
   side === "right"
@@ -102,14 +102,14 @@ const placeLabel = ({ x, y, side }: Label) =>
 
 export default function WeekendMap() {
   return (
-    <figure className="mx-auto mb-12 max-w-2xl px-6 md:mb-20">
+    <figure className="mx-auto w-full max-w-xl">
       <div className="relative">
         <Image
           src="/images/leelanau-map.webp"
           alt="Illustrated map of the Leelanau Peninsula. Northport is at the tip, Leland is on the Lake Michigan side, and Suttons Bay is on the Grand Traverse Bay side. The Foxglove Farm and Starry Night Barn are close together north of Suttons Bay. The Anchor Inn is south along the bay, and Traverse City and the airport are at the bottom."
           width={1400}
           height={1400}
-          sizes="(min-width: 672px) 624px, 100vw"
+          sizes="(min-width: 576px) 576px, 100vw"
           className="h-auto w-full rounded-sm"
         />
 
@@ -176,7 +176,7 @@ export default function WeekendMap() {
           </a>
         ))}
       </div>
-      <figcaption className="mt-4 text-center leading-relaxed text-balance text-stone-600 md:text-lg">
+      <figcaption className="mt-3 text-center text-sm leading-snug text-balance text-stone-600 md:text-base">
         Tap a red name for directions, or a green town to see places to stay.
       </figcaption>
     </figure>

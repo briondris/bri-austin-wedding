@@ -23,7 +23,8 @@ import {
 
 const [welcomeDinner, wedding, afterParty, breakfast] = events;
 
-const lineClass = "border-t-2 border-olive/30";
+const lineClass = "border-t-2 border-olive/40";
+const eventsClass = "mx-auto max-w-5xl px-6 md:px-16";
 
 export default function Details() {
   if (!features.details) {
@@ -33,24 +34,19 @@ export default function Details() {
   return (
     <main className="bg-cream">
       <PageHeader
-        eyebrow="For our guests"
         title={
           <>
-            Weekend <span className="text-olive">Details</span>
+            Weekend Schedule{" "}
+            <span className="inline-block">
+              &amp; <span className="text-olive">Details</span>
+            </span>
           </>
         }
-        intro={
-          <>
-            Wildflowers, vinyl records, disco balls, and warm July nights.
-            We&apos;re dreaming of a weekend that feels whimsical and breezy, a
-            little retro, and a little dressed up. Here&apos;s what to expect at
-            each event, and what to wear.
-          </>
-        }
+        intro="Whimsical, breezy, a little retro, and a little dressed up. Here's what to expect and what to wear."
       >
         <a
           href="#timeline"
-          className="inline-block rounded-sm bg-bloodOrange px-8 py-3 font-bold uppercase tracking-widest text-cream transition-colors hover:bg-olive md:text-lg"
+          className="inline-block rounded-sm bg-bloodOrange px-6 py-2.5 text-sm font-bold uppercase tracking-widest text-cream transition-colors hover:bg-olive md:text-base"
         >
           See the schedule <span aria-hidden="true">↓</span>
         </a>
@@ -58,14 +54,14 @@ export default function Details() {
 
       <JumpMenu links={jumpLinks} />
 
-      <div className="relative h-56 md:h-[26rem]">
+      <div className="relative h-36 md:h-80">
         <Image
           src="/images/details/barn.jpg"
           alt="The barn at The Foxglove Farm, tucked into the woods"
           fill
           priority
           sizes="100vw"
-          className="object-cover"
+          className="object-cover md:object-[50%_62%]"
         />
       </div>
       <RetroStripeDividerBottom />
@@ -73,12 +69,12 @@ export default function Details() {
       {/* Colors */}
       <section
         id="colors"
-        className="scroll-mt-32 px-6 py-12 text-center md:px-16 md:py-20"
+        className="scroll-mt-32 px-6 py-9 text-center md:px-16 md:py-14"
       >
-        <h2 className="mb-4 font-display text-4xl text-stone-800 md:text-5xl">
+        <h2 className="mb-2 font-display text-3xl text-stone-800 md:text-4xl">
           Our Colors
         </h2>
-        <p className="mx-auto mb-10 max-w-xl text-lg leading-relaxed text-stone-600 md:text-xl">
+        <p className="mx-auto mb-6 max-w-xl text-base leading-normal text-stone-600 md:mb-8 md:text-lg">
           You don&apos;t have to match, but if you&apos;d like some inspiration,
           these warm, retro shades will look right at home.
         </p>
@@ -103,11 +99,11 @@ export default function Details() {
           ))}
         </div>
 
-        <div className="mx-auto mt-12 max-w-md border-y-2 border-bloodOrange py-8 md:mt-14 md:max-w-xl md:py-10">
-          <h3 className="mb-3 font-display text-3xl text-bloodOrange md:text-4xl">
+        <div className="mx-auto mt-8 max-w-md border-y-2 border-bloodOrange py-6 md:mt-10 md:max-w-xl md:py-8">
+          <h3 className="mb-2 font-display text-2xl text-bloodOrange md:text-3xl">
             One Small Ask
           </h3>
-          <p className="text-lg leading-relaxed text-stone-700 md:text-xl">
+          <p className="text-base leading-normal text-stone-700 md:text-lg">
             Please save{" "}
             <strong className="font-bold text-stone-900">
               white, ivory, off-white, and pale yellow
@@ -151,18 +147,18 @@ export default function Details() {
       <RetroStripeDividerBottom />
       <section
         id="good-to-know"
-        className="scroll-mt-32 bg-apricot px-6 py-12 md:px-16 md:py-20"
+        className="scroll-mt-32 bg-apricot px-6 py-9 md:px-16 md:py-14"
       >
-        <h2 className="mb-8 text-center font-display text-4xl text-offWhite md:mb-10 md:text-5xl">
+        <h2 className="mb-5 text-center font-display text-3xl text-offWhite md:mb-8 md:text-4xl">
           Good to Know
         </h2>
-        <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-3 md:gap-8">
+        <div className="mx-auto grid max-w-5xl gap-3 md:grid-cols-3 md:gap-6">
           {goodToKnow.map(({ title, text }) => (
-            <div key={title} className="rounded-sm bg-cream p-6 md:p-8">
-              <h3 className="mb-2 font-sans text-xl font-bold text-bloodOrange">
+            <div key={title} className="rounded-sm bg-cream p-4 md:p-6">
+              <h3 className="mb-1 font-sans text-lg font-bold text-bloodOrange">
                 {title}
               </h3>
-              <p className="text-lg leading-relaxed text-stone-600">{text}</p>
+              <p className="text-base leading-normal text-stone-600">{text}</p>
             </div>
           ))}
         </div>
@@ -170,36 +166,48 @@ export default function Details() {
       <RetroStripeDividerTop />
 
       <ShuttleInfo />
-      <div className="mx-auto max-w-5xl px-6 pt-12 md:px-16 md:pt-16">
+      <div className="mx-auto max-w-5xl px-6 pt-8 md:px-16 md:pt-12">
         <hr className={lineClass} />
       </div>
       <WeekendTimeline />
 
       {/* Events */}
-      <section className="mx-auto flex max-w-5xl flex-col gap-12 px-6 py-14 md:gap-16 md:px-16 md:py-20">
+      <section
+        className={`flex flex-col gap-9 py-9 md:gap-12 md:py-14 ${eventsClass}`}
+      >
         <hr className={lineClass} />
         <EventDetails event={welcomeDinner} />
-        <hr className={lineClass} />
-        <EventDetails event={wedding} />
-        <hr className={lineClass} />
-        <div className="flex flex-col gap-12">
-          <div className="grid gap-12 md:grid-cols-[1fr_auto_1fr] md:gap-10">
+      </section>
+
+      {/* The main event gets its own color */}
+      <RetroStripeDividerBottom />
+      <section className="bg-darkMoss py-9 md:py-14">
+        <div className={eventsClass}>
+          <EventDetails event={wedding} tone="dark" />
+        </div>
+      </section>
+      <RetroStripeDividerTop />
+
+      <section className={`py-9 md:py-14 ${eventsClass}`}>
+        <div className="flex flex-col gap-9">
+          <div className="grid gap-9 md:grid-cols-[1fr_auto_1fr] md:gap-10">
             <EventDetails event={afterParty} />
             {/* Runs across on phones and down the middle on larger screens */}
-            <div className="h-0.5 bg-olive/30 md:h-auto md:w-0.5" />
+            <hr className={`md:hidden ${lineClass}`} />
+            <div className="hidden w-0.5 bg-olive/40 md:block" />
             <EventDetails event={breakfast} />
           </div>
           <ArchedPhotos images={anchorInnPhotos} />
         </div>
       </section>
 
-      <div className="px-6 pb-14 text-center md:pb-24">
-        <p className="mb-5 text-lg text-stone-700 md:text-xl">
+      <div className="px-6 pb-12 text-center md:pb-16">
+        <p className="mb-3 text-base text-stone-700 md:text-lg">
           Wondering about parking, food, or flights?
         </p>
         <Link
           href="/questions"
-          className="inline-block rounded-sm bg-bloodOrange px-8 py-3 font-bold uppercase tracking-widest text-cream transition-colors hover:bg-olive md:text-lg"
+          className="inline-block rounded-sm bg-bloodOrange px-6 py-2.5 text-sm font-bold uppercase tracking-widest text-cream transition-colors hover:bg-olive md:text-base"
         >
           See the Q&amp;A
         </Link>

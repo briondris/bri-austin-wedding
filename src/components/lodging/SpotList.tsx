@@ -3,7 +3,7 @@ import SpotLinks, { type Spot } from "@/components/lodging/SpotLinks";
 // The buttons sit beside the text when there's room, and below it otherwise
 export default function SpotList({ spots }: { spots: Spot[] }) {
   return (
-    <ul className="space-y-5 md:space-y-6">
+    <ul className="space-y-4">
       {spots.map((spot) => (
         <li
           key={spot.name}
@@ -12,7 +12,7 @@ export default function SpotList({ spots }: { spots: Spot[] }) {
           <div className="flex-1 basis-44">
             <p className="font-semibold text-stone-800">{spot.name}</p>
             {spot.description && (
-              <p className="leading-snug md:text-lg">{spot.description}</p>
+              <p className="leading-snug">{spot.description}</p>
             )}
           </div>
           <SpotLinks spot={spot} />

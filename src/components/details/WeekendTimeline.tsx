@@ -86,9 +86,9 @@ export default function WeekendTimeline() {
   return (
     <section
       id="timeline"
-      className="scroll-mt-32 overflow-hidden pt-12 md:pt-20"
+      className="scroll-mt-32 overflow-hidden pt-8 md:pt-12"
     >
-      <h2 className="mb-6 px-6 text-center font-display text-4xl text-stone-800 md:mb-12 md:text-5xl">
+      <h2 className="mb-3 px-6 text-center font-display text-3xl text-stone-800 md:mb-10 md:text-4xl">
         The Weekend at a Glance
       </h2>
 
@@ -100,7 +100,7 @@ export default function WeekendTimeline() {
             return (
               <li
                 key={id}
-                className="relative flex min-h-44 items-center md:min-h-0 md:flex-col md:text-center"
+                className="relative flex min-h-36 items-center md:min-h-0 md:flex-col md:text-center"
               >
                 <TallRibbon first={i === 0} last={i === events.length - 1} />
                 <span
@@ -108,11 +108,11 @@ export default function WeekendTimeline() {
                 >
                   <Icon className="h-11 w-11 md:h-14 md:w-14" />
                 </span>
-                <div className="relative py-5 pr-6 pl-5 md:px-2 md:pt-6 md:pb-0">
+                <div className="relative py-3 pr-6 pl-5 md:px-2 md:pt-6 md:pb-0">
                   <p className="mb-1 text-xs font-bold uppercase tracking-[0.15em] text-bloodOrange">
                     {day}
                   </p>
-                  <h3 className="mb-1 font-display text-3xl leading-tight md:text-2xl lg:text-3xl">
+                  <h3 className="font-display text-2xl leading-tight lg:text-3xl">
                     <a
                       href={`#${id}`}
                       className="text-stone-800 transition-colors hover:text-bloodOrange"
@@ -120,10 +120,10 @@ export default function WeekendTimeline() {
                       {name}
                     </a>
                   </h3>
-                  <p className="text-lg font-bold text-stone-800">
+                  <p className="text-base font-bold text-stone-800 md:text-lg">
                     {shortTime}
                   </p>
-                  <p className="text-lg leading-snug text-stone-600">{place}</p>
+                  <p className="text-base leading-snug md:text-lg text-stone-600">{place}</p>
                 </div>
               </li>
             );

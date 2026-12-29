@@ -1,14 +1,35 @@
 import ArchedPhotos from "@/components/details/ArchedPhotos";
 import type { WeekendEvent } from "@/data/weekendDetails";
 
-const labelClass =
-  "mb-1 font-sans text-sm font-bold uppercase tracking-[0.15em] text-darkMoss";
+const tones = {
+  light: {
+    accent: "text-bloodOrange",
+    title: "text-stone-800",
+    strong: "text-stone-700",
+    label: "text-darkMoss",
+    body: "text-stone-600",
+    button: "border-olive/40 text-olive hover:bg-olive hover:text-cream",
+  },
+  // For a dark background
+  dark: {
+    accent: "text-cream",
+    title: "text-offWhite",
+    strong: "text-cream",
+    label: "text-offWhite",
+    body: "text-cream",
+    button: "border-cream/70 text-cream hover:bg-cream hover:text-darkMoss",
+  },
+};
 
 export default function EventDetails({
   event,
+  tone = "light",
 }: {
   event: WeekendEvent;
+  tone?: keyof typeof tones;
 }) {
+  const colors = tones[tone];
+  const labelClass = `mb-1 font-sans text-sm font-bold uppercase tracking-[0.15em] ${colors.label}`;
   const hasPhotos = event.images.length > 0;
 
   return (
@@ -21,35 +42,42 @@ export default function EventDetails({
       }`}
     >
       <div>
-        <p className="mb-2 text-sm font-bold uppercase tracking-[0.2em] text-bloodOrange md:text-base">
+        <p
+          className={`mb-1 text-xs font-bold uppercase tracking-[0.2em] md:text-sm ${colors.accent}`}
+        >
           {event.day}
         </p>
-        <h2 className="mb-2 font-display text-4xl text-stone-800 md:text-5xl">
+        <h2
+          className={`mb-1 font-display text-3xl md:text-4xl ${colors.title}`}
+        >
           {event.name}
         </h2>
-        <p className="mb-4 text-lg font-semibold text-stone-700">
-          {event.place}
-          <br />
-          {event.time}
+        <p
+          className={`mb-3 text-base font-semibold md:text-lg ${colors.strong}`}
+        >
+          <span className="block">{event.place}</span>
+          <span className="block text-balance">{event.time}</span>
         </p>
         <a
           href={`https://maps.google.com/?q=${encodeURIComponent(event.mapQuery)}`}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Map to ${event.place} (${event.name})`}
-          className="mb-6 inline-block rounded-full border border-olive/40 px-5 py-2 font-sans text-sm font-semibold uppercase tracking-wide text-olive transition-colors hover:bg-olive hover:text-cream"
+          className={`mb-4 inline-block rounded-full border px-4 py-1.5 font-sans text-sm font-semibold uppercase tracking-wide transition-colors ${colors.button}`}
         >
           Map
         </a>
 
         <h3 className={labelClass}>What to expect</h3>
-        <p className="mb-5 text-lg leading-relaxed text-stone-600">
+        <p
+          className={`mb-4 text-base leading-normal md:text-lg ${colors.body}`}
+        >
           {event.expect}
         </p>
 
         <h3 className={labelClass}>What to wear</h3>
-        <p className="text-lg leading-relaxed text-stone-600">
-          <span className="font-bold text-stone-800">{event.attire}.</span>{" "}
+        <p className={`text-base leading-normal md:text-lg ${colors.body}`}>
+          <span className={`font-bold ${colors.title}`}>{event.attire}.</span>{" "}
           {event.attireNote}
         </p>
       </div>

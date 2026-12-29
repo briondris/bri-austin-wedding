@@ -28,29 +28,27 @@ import {
   groceries,
 } from "@/data/lodging";
 
-const topicsClass = "mx-auto max-w-4xl space-y-10 px-6 md:space-y-16 md:px-16";
+const topicsClass = "mx-auto max-w-4xl space-y-8 px-6 md:space-y-11 md:px-16";
 
 export default function Lodging() {
   return (
     <main className="flex-1 bg-cream">
       <PageHeader
-        eyebrow="For our guests"
         title={
           <>
             Travel &amp; <span className="text-olive">Stay</span>
           </>
         }
-        intro="How to get here, how to get around, and our favorite places to stay."
       />
 
       <JumpMenu links={jumpLinks} />
 
       {/* Getting here */}
-      <section id="logistics" className="scroll-mt-32">
-        <TitleBand title="Getting Here" />
-        <WeekendMap />
-
-        <div className={topicsClass}>
+      <section
+        id="logistics"
+        className="mx-auto grid max-w-6xl scroll-mt-32 gap-8 px-6 pt-6 md:px-12 md:pt-10 lg:grid-cols-2 lg:items-start lg:gap-12"
+      >
+        <div className="space-y-7 md:space-y-9">
           <Topic Icon={PlaneIcon} title="Airport" color="bg-olive">
             <p>
               Fly into{" "}
@@ -98,23 +96,24 @@ export default function Lodging() {
             <GroceryList spots={groceries} />
           </Topic>
         </div>
+        <WeekendMap />
       </section>
 
-      <div className="pt-12 md:pt-20">
+      <div className="pt-9 md:pt-14">
         <TitleBand title="Where to Stay">
           We&apos;ve rounded up our favorite spots on the Leelanau Peninsula,
           all a short drive from The Foxglove Farm.
         </TitleBand>
       </div>
 
-      <div className={`pb-14 md:pb-24 ${topicsClass}`}>
+      <div className={`pb-12 md:pb-16 ${topicsClass}`}>
         <Topic
           id="anchor-inn"
           Icon={AnchorIcon}
           title="Anchor Inn"
           color="bg-bloodOrange"
         >
-          <p className="font-semibold text-bloodOrange md:text-2xl">
+          <p className="font-semibold text-bloodOrange md:text-xl">
             Our Room Block
           </p>
           <p>

@@ -19,17 +19,17 @@ export default function Topic({
 }: TopicProps) {
   return (
     <section id={id} className="scroll-mt-40 md:scroll-mt-44">
-      <div className="mb-3 flex items-center gap-3 md:mb-2 md:gap-6">
+      <div className="mb-2 flex items-center gap-3 md:mb-1 md:gap-4">
         <span
-          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-cream md:h-20 md:w-20 ${color}`}
+          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-cream md:h-14 md:w-14 ${color}`}
         >
-          <Icon className="h-7 w-7 md:h-12 md:w-12 [&_*]:[stroke-width:5] md:[&_*]:[stroke-width:4]" />
+          <Icon className="h-7 w-7 md:h-9 md:w-9 [&_*]:[stroke-width:5] md:[&_*]:[stroke-width:4]" />
         </span>
-        <h3 className="font-display text-3xl leading-tight text-stone-800 md:text-5xl">
+        <h3 className="font-display text-2xl leading-tight text-stone-800 md:text-3xl">
           {title}
         </h3>
       </div>
-      <div className="space-y-3 leading-relaxed text-stone-600 md:space-y-4 md:pl-[104px] md:text-xl">
+      <div className="space-y-2.5 leading-normal text-stone-600 md:pl-[72px] md:text-lg">
         {children}
       </div>
     </section>
