@@ -2,46 +2,65 @@
 
 import { useState } from "react";
 import { submitRSVP } from "@/actions/rsvp";
-import Checkbox from "@/components/Checkbox";
-import type { Party } from "@/types/rsvp";
+import { events } from "@/data/weekendDetails";
+import type { EventAnswers, Invitation } from "@/types/rsvp";
 import ErrorNotice from "./ErrorNotice";
+import EventDetails from "./EventDetails";
+import EventQuestion from "./EventQuestion";
 import { partyName } from "./partyName";
-import { buttonClass, inputClass, labelClass } from "./styles";
+import { buttonClass, choiceClass, inputClass, labelClass } from "./styles";
 
 interface PartyFormProps {
-  party: Party;
+  invitation: Invitation;
   onBack: () => void;
-  onSuccess: (comingCount: number) => void;
+  onSuccess: (reply: { comingCount: number; isFamily: boolean }) => void;
 }
 
-const choiceClass =
-  "cursor-pointer rounded-sm border-2 border-olive/40 bg-white/50 px-2 py-3 text-center font-semibold text-stone-800 transition-colors hover:border-olive has-checked:border-darkMoss has-checked:bg-darkMoss has-checked:text-cream has-focus-visible:ring-2 has-focus-visible:ring-olive";
+const weddingEvent = events.find(({ id }) => id === "wedding")!;
+const welcomeDinnerEvent = events.find(({ id }) => id === "welcome-dinner")!;
+const breakfastEvent = events.find(({ id }) => id === "breakfast")!;
+const NO_ANSWERS: EventAnswers = {
+  welcomeDinner: null,
+  farewellBreakfast: null,
+};
+const MAX_KIDS = 5; // The database has the same limit
 const DIETARY_PLACEHOLDER = "Allergies or dietary restrictions (optional)";
 
-export default function PartyForm({ party, onBack, onSuccess }: PartyFormProps) {
+export default function PartyForm({
+  invitation,
+  onBack,
+  onSuccess,
+}: PartyFormProps) {
   const [answers, setAnswers] = useState(
-    party.guests.map((g) => ({
-      guestId: g.id,
-      attending: null as boolean | null,
-      dietary: "",
-    }))
-  );
-  const [extras, setExtras] = useState(
-    Array.from({ length: party.extraGuests }, () => ({
+    invitation.guests.map(({ id }) => ({
+      id,
       coming: null as boolean | null,
-      name: "",
-      relationship: "",
       dietary: "",
+      ...NO_ANSWERS,
     }))
   );
+  const [plusOne, setPlusOne] = useState({
+    coming: null as boolean | null,
+    name: "",
+    dietary: "",
+    ...NO_ANSWERS,
+  });
+  const [kids, setKids] = useState({
+    coming: null as boolean | null,
+    count: "",
+    dietary: "",
+    ...NO_ANSWERS,
+  });
   const [songRequest, setSongRequest] = useState("");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
 
-  // One extra guest gets a yes/no question, several get a checkbox each
-  const isPlusOne = party.extraGuests === 1 && party.extraLabel === "guest";
-  const someoneIsComing = answers.some((a) => a.attending);
-  const comingExtras = someoneIsComing ? extras.filter((e) => e.coming) : [];
+  const someoneIsComing = answers.some((a) => a.coming);
+  const bringsPlusOne =
+    invitation.canBringPlusOne && someoneIsComing && plusOne.coming === true;
+  const bringsKids =
+    invitation.asksAboutKids && someoneIsComing && kids.coming === true;
+  const kidsCount = bringsKids ? Number(kids.count) : 0;
 
   function updateAnswer(
     index: number,
@@ -52,31 +71,85 @@ export default function PartyForm({ party, onBack, onSuccess }: PartyFormProps) 
     );
   }
 
-  function updateExtra(index: number, change: Partial<(typeof extras)[number]>) {
-    setExtras((prev) =>
-      prev.map((e, i) => (i === index ? { ...e, ...change } : e))
-    );
+  function updatePlusOne(change: Partial<typeof plusOne>) {
+    setPlusOne((prev) => ({ ...prev, ...change }));
   }
+
+  function updateKids(change: Partial<typeof kids>) {
+    setKids((prev) => ({ ...prev, ...change }));
+  }
+
+  // Everyone who's coming, for the questions they each answer
+  const comingPeople = [
+    ...invitation.guests.flatMap(({ id, name }, i) =>
+      answers[i].coming
+        ? [
+            {
+              id,
+              name,
+              answers: answers[i],
+              update: (change: Partial<EventAnswers>) =>
+                updateAnswer(i, change),
+            },
+          ]
+        : []
+    ),
+    ...(bringsPlusOne
+      ? [
+          {
+            id: "plus-one",
+            name: plusOne.name.trim() || "Your guest",
+            answers: plusOne,
+            update: (change: Partial<EventAnswers>) => updatePlusOne(change),
+          },
+        ]
+      : []),
+    ...(bringsKids
+      ? [
+          {
+            id: "kids",
+            name: kidsCount === 1 ? "Your kid" : "Your kids",
+            answers: kids,
+            update: (change: Partial<EventAnswers>) => updateKids(change),
+          },
+        ]
+      : []),
+  ];
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("submitting");
     try {
       const result = await submitRSVP({
-        partyId: party.id,
-        guests: answers.map((a) => ({ ...a, attending: a.attending === true })),
-        extras: comingExtras.map(({ name, relationship, dietary }) => ({
-          name,
-          relationship,
-          dietary,
-        })),
+        invitationId: invitation.id,
+        guests: answers.map((a) => ({ ...a, coming: a.coming === true })),
+        plusOne: bringsPlusOne
+          ? {
+              name: plusOne.name,
+              dietary: plusOne.dietary,
+              welcomeDinner: plusOne.welcomeDinner,
+              farewellBreakfast: plusOne.farewellBreakfast,
+            }
+          : null,
+        kids: bringsKids
+          ? {
+              count: kidsCount,
+              dietary: kids.dietary,
+              welcomeDinner: kids.welcomeDinner,
+              farewellBreakfast: kids.farewellBreakfast,
+            }
+          : null,
         songRequest,
         message,
       });
       if (!result.success) return setStatus("error");
-      onSuccess(
-        answers.filter((a) => a.attending).length + comingExtras.length
-      );
+      onSuccess({
+        comingCount:
+          answers.filter((a) => a.coming).length +
+          (bringsPlusOne ? 1 : 0) +
+          kidsCount,
+        isFamily: result.isFamily,
+      });
     } catch {
       // The request never reached the server, e.g. no internet connection
       setStatus("error");
@@ -89,7 +162,9 @@ export default function PartyForm({ party, onBack, onSuccess }: PartyFormProps) 
       className="mx-auto flex max-w-md flex-col gap-6 font-sans"
     >
       <div className="text-center">
-        <p className="text-xl font-bold text-stone-800">{partyName(party)}</p>
+        <p className="text-xl font-bold text-stone-800">
+          {partyName(invitation)}
+        </p>
         <button
           type="button"
           onClick={onBack}
@@ -99,134 +174,207 @@ export default function PartyForm({ party, onBack, onSuccess }: PartyFormProps) 
         </button>
       </div>
 
-      {party.hasReplied && (
+      {invitation.hasReplied && (
         <p className="rounded-sm bg-marigold/25 px-4 py-3 text-center text-stone-800">
           We already have a reply for this invitation. Sending this form
           replaces it, so please fill in everything again.
         </p>
       )}
 
-      {party.guests.map((guest, i) => (
-        <fieldset
-          key={guest.id}
-          className="rounded-sm border border-olive/30 bg-white/30 p-4"
-        >
+      <fieldset className="flex flex-col gap-5 rounded-sm border border-olive/30 bg-white/30 p-4">
+        <legend className="px-1 text-lg font-bold text-stone-800">
+          {weddingEvent.name}
+        </legend>
+        <EventDetails event={weddingEvent} />
+        {invitation.guests.map((guest, i) => (
+          <div
+            key={guest.id}
+            role="radiogroup"
+            aria-label={`${weddingEvent.name}: ${guest.name}`}
+          >
+            {/* Someone replying on their own already sees their name above */}
+            {invitation.guests.length > 1 && (
+              <p className="mb-2 font-bold text-stone-800">{guest.name}</p>
+            )}
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                { value: true, label: "Will be there" },
+                { value: false, label: "Can't make it" },
+              ].map(({ value, label }) => (
+                <label key={label} className={choiceClass}>
+                  <input
+                    type="radio"
+                    name={`coming-${guest.id}`}
+                    required
+                    checked={answers[i].coming === value}
+                    onChange={() => updateAnswer(i, { coming: value })}
+                    className="sr-only"
+                  />
+                  {label}
+                </label>
+              ))}
+            </div>
+            {answers[i].coming && (
+              <input
+                aria-label={`Allergies or dietary restrictions for ${guest.name}`}
+                placeholder={DIETARY_PLACEHOLDER}
+                value={answers[i].dietary}
+                maxLength={1000}
+                onChange={(e) => updateAnswer(i, { dietary: e.target.value })}
+                className={`${inputClass} mt-3`}
+              />
+            )}
+          </div>
+        ))}
+      </fieldset>
+
+      {someoneIsComing && invitation.canBringPlusOne && (
+        <fieldset className="flex flex-col gap-3 rounded-sm border border-olive/30 bg-white/30 p-4">
           <legend className="px-1 text-lg font-bold text-stone-800">
-            {guest.name}
+            Bringing a plus-one?
           </legend>
           <div className="grid grid-cols-2 gap-3">
             {[
-              { value: true, label: "Will be there" },
-              { value: false, label: "Can't make it" },
+              { value: true, label: "Yes, please" },
+              { value: false, label: "No, just me" },
             ].map(({ value, label }) => (
               <label key={label} className={choiceClass}>
                 <input
                   type="radio"
-                  name={`attending-${guest.id}`}
+                  name="plus-one"
                   required
-                  checked={answers[i].attending === value}
-                  onChange={() => updateAnswer(i, { attending: value })}
+                  checked={plusOne.coming === value}
+                  onChange={() => updatePlusOne({ coming: value })}
                   className="sr-only"
                 />
                 {label}
               </label>
             ))}
           </div>
-          {answers[i].attending && (
-            <input
-              aria-label={`Allergies or dietary restrictions for ${guest.name}`}
-              placeholder={DIETARY_PLACEHOLDER}
-              value={answers[i].dietary}
-              maxLength={1000}
-              onChange={(e) => updateAnswer(i, { dietary: e.target.value })}
-              className={`${inputClass} mt-3`}
-            />
+          {plusOne.coming && (
+            <>
+              <input
+                aria-label="Guest's name"
+                placeholder="Guest's full name"
+                required
+                pattern=".*\S.*"
+                title="Please enter your guest's name"
+                value={plusOne.name}
+                maxLength={200}
+                onChange={(e) => updatePlusOne({ name: e.target.value })}
+                className={inputClass}
+              />
+              <input
+                aria-label="Allergies or dietary restrictions for your guest"
+                placeholder={DIETARY_PLACEHOLDER}
+                value={plusOne.dietary}
+                maxLength={1000}
+                onChange={(e) => updatePlusOne({ dietary: e.target.value })}
+                className={inputClass}
+              />
+            </>
           )}
         </fieldset>
-      ))}
+      )}
 
-      {someoneIsComing && extras.length > 0 && (
-        <fieldset className="flex flex-col gap-4 rounded-sm border border-olive/30 bg-white/30 p-4">
+      {someoneIsComing && invitation.asksAboutKids && (
+        <fieldset className="flex flex-col gap-3 rounded-sm border border-olive/30 bg-white/30 p-4">
           <legend className="px-1 text-lg font-bold text-stone-800">
-            {party.extraLabel === "child"
-              ? "Bringing the kids?"
-              : isPlusOne
-              ? "Would you like to bring a plus-one?"
-              : "Who else is coming?"}
+            Bringing any kids under 18?
           </legend>
-          {extras.map((extra, i) => {
-            const kind = party.extraLabel === "child" ? "Child" : "Guest";
-            const title = extras.length === 1 ? kind : `${kind} ${i + 1}`;
-            return (
-              <div key={i} className="flex flex-col gap-3">
-                {isPlusOne ? (
-                  <div className="grid grid-cols-2 gap-3">
-                    {[
-                      { value: true, label: "Yes, please" },
-                      { value: false, label: "No, just me" },
-                    ].map(({ value, label }) => (
-                      <label key={label} className={choiceClass}>
-                        <input
-                          type="radio"
-                          name="plus-one"
-                          required
-                          checked={extra.coming === value}
-                          onChange={() => updateExtra(i, { coming: value })}
-                          className="sr-only"
-                        />
-                        {party.guests.length > 1 && !value
-                          ? "No, just us"
-                          : label}
-                      </label>
-                    ))}
-                  </div>
-                ) : (
-                  <Checkbox
-                    checked={extra.coming === true}
-                    onChange={(coming) => updateExtra(i, { coming })}
-                  >
-                    <span className="text-base font-semibold">
-                      {`${title} is coming`}
-                    </span>
-                  </Checkbox>
-                )}
-                {extra.coming && (
-                  <>
-                    <input
-                      aria-label={`${title} name`}
-                      placeholder={`${title}'s full name (if you know it)`}
-                      value={extra.name}
-                      maxLength={200}
-                      onChange={(e) => updateExtra(i, { name: e.target.value })}
-                      className={inputClass}
-                    />
-                    {isPlusOne && (
-                      <input
-                        aria-label="Who are they to you?"
-                        placeholder="Who are they to you? (partner, friend...)"
-                        value={extra.relationship}
-                        maxLength={100}
-                        onChange={(e) =>
-                          updateExtra(i, { relationship: e.target.value })
-                        }
-                        className={inputClass}
-                      />
-                    )}
-                    <input
-                      aria-label={`Allergies or dietary restrictions for ${title}`}
-                      placeholder={DIETARY_PLACEHOLDER}
-                      value={extra.dietary}
-                      maxLength={1000}
-                      onChange={(e) =>
-                        updateExtra(i, { dietary: e.target.value })
-                      }
-                      className={inputClass}
-                    />
-                  </>
-                )}
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              { value: true, label: "Yes" },
+              { value: false, label: "No" },
+            ].map(({ value, label }) => (
+              <label key={label} className={choiceClass}>
+                <input
+                  type="radio"
+                  name="kids"
+                  required
+                  checked={kids.coming === value}
+                  onChange={() => updateKids({ coming: value })}
+                  className="sr-only"
+                />
+                {label}
+              </label>
+            ))}
+          </div>
+          {kids.coming && (
+            <>
+              <p className="text-stone-700">
+                Please leave out anyone with their own invitation.
+              </p>
+              <div className="relative">
+                <select
+                  aria-label="How many kids?"
+                  required
+                  value={kids.count}
+                  onChange={(e) => updateKids({ count: e.target.value })}
+                  className={`${inputClass} appearance-none pr-11`}
+                >
+                  <option value="">How many kids?</option>
+                  {Array.from({ length: MAX_KIDS }, (_, i) => i + 1).map(
+                    (n) => (
+                      <option key={n} value={n}>
+                        {n} {n === 1 ? "kid" : "kids"}
+                      </option>
+                    )
+                  )}
+                </select>
+                {/* Browsers put their own arrow right against the edge */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="pointer-events-none absolute top-1/2 right-4 h-5 w-5 -translate-y-1/2 text-stone-700"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
               </div>
-            );
-          })}
+              <input
+                aria-label="Allergies or dietary restrictions for your kids"
+                placeholder={DIETARY_PLACEHOLDER}
+                value={kids.dietary}
+                maxLength={1000}
+                onChange={(e) => updateKids({ dietary: e.target.value })}
+                className={inputClass}
+              />
+            </>
+          )}
+        </fieldset>
+      )}
+
+      {someoneIsComing && (
+        <fieldset className="flex flex-col gap-5 rounded-sm border border-olive/30 bg-white/30 p-4">
+          <legend className="px-1 text-lg font-bold text-stone-800">
+            Can you make these too?
+          </legend>
+          <p className="text-stone-700">
+            Your best guess helps us plan the food.
+          </p>
+          <EventQuestion
+            event={welcomeDinnerEvent}
+            rows={comingPeople.map(({ id, name, answers, update }) => ({
+              id,
+              name,
+              value: answers.welcomeDinner,
+              onChange: (welcomeDinner) => update({ welcomeDinner }),
+            }))}
+          />
+          <EventQuestion
+            event={breakfastEvent}
+            rows={comingPeople.map(({ id, name, answers, update }) => ({
+              id,
+              name,
+              value: answers.farewellBreakfast,
+              onChange: (farewellBreakfast) => update({ farewellBreakfast }),
+            }))}
+          />
         </fieldset>
       )}
 
@@ -283,8 +431,8 @@ export default function PartyForm({ party, onBack, onSuccess }: PartyFormProps) 
         {status === "submitting"
           ? "Sending..."
           : status === "error"
-          ? "Try again"
-          : "Send RSVP"}
+            ? "Try again"
+            : "Send RSVP"}
       </button>
     </form>
   );

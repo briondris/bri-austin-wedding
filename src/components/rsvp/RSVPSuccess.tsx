@@ -1,9 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
-import ExploreLinks from "./ExploreLinks";
 import { buttonClass } from "./styles";
 
-export default function RSVPSuccess({ comingCount }: { comingCount: number }) {
+const nextSteps = [
+  { href: "/lodging", label: "Find a place to stay" },
+  { href: "/details", label: "See the weekend schedule" },
+  { href: "/questions", label: "Read the Q&A" },
+];
+
+interface RSVPSuccessProps {
+  comingCount: number;
+  isFamily: boolean;
+}
+
+export default function RSVPSuccess({
+  comingCount,
+  isFamily,
+}: RSVPSuccessProps) {
   const isComing = comingCount > 0;
 
   return (
@@ -31,14 +44,26 @@ export default function RSVPSuccess({ comingCount }: { comingCount: number }) {
           : "Your RSVP is saved. Thank you for letting us know."}{" "}
         If anything changes, search your name again to update it.
       </p>
-      {isComing && (
-        <Link href="/lodging" className={`block ${buttonClass}`}>
-          Find a place to stay
-        </Link>
+      {isComing && isFamily && (
+        <div className="mb-6 border-y-2 border-bloodOrange py-4">
+          <h2 className="mb-1 font-display text-2xl text-bloodOrange">
+            Family Photos
+          </h2>
+          <p className="text-base leading-normal text-balance text-stone-700">
+            Since you&apos;re family, please hang back after the ceremony on
+            Saturday for some group photos!
+          </p>
+        </div>
       )}
-      <div className="mt-8">
-        <ExploreLinks />
-      </div>
+      {isComing && (
+        <div className="flex flex-col gap-3">
+          {nextSteps.map(({ href, label }) => (
+            <Link key={href} href={href} className={`block ${buttonClass}`}>
+              {label}
+            </Link>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
