@@ -21,11 +21,16 @@ function findCurrent(ids: string[]): string[] {
     return [{ id, top, reached: top <= margin + TOLERANCE }];
   });
 
-  // The last section can be too short to ever reach the top of the screen
+  // The last few sections can be too short to ever reach the top of the screen.
+  // At the bottom, go with the one that was just tapped if it's in view.
   const { scrollHeight } = document.documentElement;
   const atBottom = window.scrollY + window.innerHeight >= scrollHeight - 2;
+  const tapped = sections.find(
+    ({ id, top, reached }) =>
+      `#${id}` === window.location.hash && !reached && top < window.innerHeight
+  );
   const current = atBottom
-    ? sections.at(-1)
+    ? (tapped ?? sections.at(-1))
     : sections.filter(({ reached }) => reached).at(-1);
 
   if (!current) return [];
@@ -107,10 +112,12 @@ export default function JumpMenu({ links, children }: JumpMenuProps) {
     schedule();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", schedule);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      window.removeEventListener("hashchange", schedule);
     };
   }, [links]);
 

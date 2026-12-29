@@ -47,7 +47,14 @@ export default function Details() {
             each event, and what to wear.
           </>
         }
-      />
+      >
+        <a
+          href="#timeline"
+          className="inline-block rounded-sm bg-bloodOrange px-8 py-3 font-bold uppercase tracking-widest text-cream transition-colors hover:bg-olive md:text-lg"
+        >
+          See the schedule <span aria-hidden="true">↓</span>
+        </a>
+      </PageHeader>
 
       <JumpMenu links={jumpLinks} />
 

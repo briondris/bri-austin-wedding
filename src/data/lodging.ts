@@ -1,12 +1,13 @@
 import { Spot } from "@/components/lodging/SpotLinks";
 
 export const jumpLinks = [
+  { id: "logistics", label: "Logistics" },
   { id: "anchor-inn", label: "Anchor Inn" },
   { id: "airbnb", label: "Airbnb & VRBO" },
   { id: "leland", label: "Leland" },
-  { id: "suttons-bay", label: "Suttons Bay & Northport" },
+  { id: "suttons-bay", label: "Suttons Bay" },
+  { id: "northport", label: "Northport" },
   { id: "traverse-city", label: "Traverse City" },
-  { id: "logistics", label: "Logistics" },
 ];
 
 export const leland: Spot[] = [
@@ -22,12 +23,15 @@ export const leland: Spot[] = [
   },
 ];
 
-export const suttonsBayNorthport: Spot[] = [
+export const suttonsBay: Spot[] = [
   {
     name: "Suttons Bay Harbor House",
     website: "https://www.suttonsbayharborhouse.com/",
     mapQuery: "Suttons Bay Harbor House Suttons Bay MI",
   },
+];
+
+export const northport: Spot[] = [
   {
     name: "Sunrise Landing",
     website: "http://www.sunriselanding.com/",
