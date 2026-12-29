@@ -3,6 +3,8 @@ export interface WeekendEvent {
   day: string;
   name: string;
   time: string;
+  /** For the timeline */
+  shortTime: string;
   place: string;
   mapQuery: string;
   expect: string;
@@ -17,6 +19,7 @@ export const events: WeekendEvent[] = [
     day: "Friday, July 30",
     name: "Welcome Dinner",
     time: "6 – 9 pm",
+    shortTime: "6 – 9 pm",
     place: "Starry Night Barn",
     mapQuery:
       "Starry Night Barn & Studios, 2363 N Jacobson Rd, Suttons Bay, MI 49682",
@@ -32,10 +35,11 @@ export const events: WeekendEvent[] = [
     day: "Saturday, July 31",
     name: "The Wedding",
     time: "Ceremony at 3:30 pm, celebrating until 10 pm",
+    shortTime: "3:30 – 10 pm",
     place: "The Foxglove Farm",
     mapQuery: "The Foxglove Farm, 3300 N Putnam Rd, Suttons Bay, MI 49682",
     expect:
-      "An outdoor ceremony in the meadow, then cocktail hour, a family-style dinner, and lots of dancing.",
+      "Everything happens at The Foxglove Farm, so once you're here, you're here for the night! We'll start with an outdoor ceremony in the meadow, then cocktail hour, a family-style dinner, and lots of dancing.",
     attire: "Cocktail attire with a retro twist",
     attireNote:
       "A step up from Friday. Think colorful midi or long dresses, dressy jumpsuits, or a suit or jacket. We love a '70s touch like velvet, florals, wide collars, or a little sparkle. Please skip white, ivory, and pale yellow.",
@@ -55,6 +59,7 @@ export const events: WeekendEvent[] = [
     day: "Saturday, July 31",
     name: "After Party",
     time: "11 pm – late",
+    shortTime: "11 pm – late",
     place: "Anchor Inn",
     mapQuery: "Anchor Inn, 12068 S West Bay Shore Dr, Traverse City, MI 49684",
     expect:
@@ -69,6 +74,7 @@ export const events: WeekendEvent[] = [
     day: "Sunday, August 1",
     name: "Farewell Breakfast",
     time: "9:30 am – 12 pm",
+    shortTime: "9:30 am – 12 pm",
     place: "Anchor Inn",
     mapQuery: "Anchor Inn, 12068 S West Bay Shore Dr, Traverse City, MI 49684",
     expect:
@@ -94,6 +100,8 @@ export const anchorInnPhotos = [
 export const jumpLinks = [
   { id: "colors", label: "Our Colors" },
   { id: "good-to-know", label: "Good to Know" },
+  { id: "shuttle", label: "Shuttle" },
+  { id: "timeline", label: "Timeline" },
   ...events.map(({ id, name }) => ({ id, label: name })),
 ];
 
